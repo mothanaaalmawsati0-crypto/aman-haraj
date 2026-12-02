@@ -2,57 +2,61 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أمان حراج و متجر اليمن الضامن</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f5132" />
+  <title>أمان — حراج ومتجر اليمن الضامن</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f1f5f9;
       --card: #ffffff;
       --primary: #0f5132;
-      --primary-dark: #0a3622;
-      --accent: #d97706;
-      --verified: #0369a1;
+      --primary-dark: #064e3b;
+      --accent: #ea580c;
+      --alibaba: #ff6a00;
+      --verified: #0284c7;
       --chat: #1d4ed8;
-      --wa: #15803d;
-      --text: #1e293b;
+      --wa: #16a34a;
+      --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --danger: #b91c1c;
+      --danger: #dc2626;
       --success: #15803d;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.65; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 78px; }
+
+    /* App Header */
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff;
-      padding: 16px 20px;
+      padding: 12px 14px;
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 2px 10px rgba(0,0,0,.12);
+      box-shadow: 0 2px 8px rgba(0,0,0,.14);
     }
     .header-inner {
       max-width: 1120px;
       margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
-    .brand h1 { margin: 0; font-size: 1.35rem; }
-    .brand small { opacity: .9; font-size: .85rem; }
-    nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .brand h1 { margin: 0; font-size: 1.12rem; display: flex; align-items: center; gap: 6px; }
+    .brand small { opacity: .88; font-size: .76rem; display: block; }
+    .top-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
     button, input, select, textarea, a.btn-link {
       font-family: inherit;
-      font-size: .92rem;
-      border-radius: 8px;
+      font-size: .9rem;
+      border-radius: 9px;
       border: 1px solid var(--border);
     }
     input[type="checkbox"] { width: auto; }
     button, a.btn-link {
       cursor: pointer;
-      padding: 8px 13px;
+      padding: 8px 12px;
       background: #fff;
       color: var(--text);
       font-weight: 600;
@@ -63,90 +67,98 @@
       justify-content: center;
       gap: 5px;
     }
-    button:hover, a.btn-link:hover { filter: brightness(.97); }
-    button:disabled { opacity: .65; cursor: not-allowed; }
-    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button:active { transform: scale(.98); }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .btn-primary { background: var(--alibaba); color: #fff; border-color: var(--alibaba); }
     .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
     .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
     .btn-verify { background: var(--verified); color: #fff; border-color: var(--verified); }
     .btn-chat { background: var(--chat); color: #fff; border-color: var(--chat); }
-    .btn-wa { background: #16a34a; color: #fff; border-color: #16a34a; }
-    .btn-outline-light { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.35); }
-    main { max-width: 1120px; margin: 20px auto; padding: 0 16px 40px; }
-    .demo-bar {
-      background: #ecfdf5;
-      border: 1px solid #6ee7b7;
-      color: #065f46;
-      padding: 10px 14px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: .9rem;
-    }
+    .btn-wa { background: var(--wa); color: #fff; border-color: var(--wa); }
+    .btn-outline-light { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.32); padding: 6px 10px; font-size: .8rem; }
+
+    main { max-width: 1120px; margin: 12px auto; padding: 0 12px 24px; }
+
+    /* Escrow Compact Bar */
     .escrow-banner {
       background: #fffbeb;
       border: 1px solid #fcd34d;
       color: #78350f;
-      padding: 12px 16px;
+      padding: 9px 12px;
       border-radius: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
       display: grid;
-      gap: 8px;
-      font-size: .92rem;
+      gap: 6px;
+      font-size: .83rem;
     }
     .escrow-top-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-    }
-    .bank-chips {
-      display: flex;
-      flex-wrap: wrap;
       gap: 6px;
     }
+    .bank-chips { display: flex; flex-wrap: wrap; gap: 5px; }
     .bank-chip {
       background: #fef3c7;
       border: 1px solid #f59e0b;
-      padding: 3px 10px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: .83rem;
+      font-size: .78rem;
       font-weight: 600;
     }
-    .ad-30-box {
+
+    /* Haraj Horizontal Filter Chips & Search */
+    .search-filter-wrap {
       background: var(--card);
-      border: 2px solid var(--accent);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 20px;
-      display: none;
-    }
-    .ad-30-box.active { display: block; }
-    .ad-30-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
-    .ad-30-video {
-      width: 100%;
-      max-height: 280px;
-      border-radius: 10px;
-      background: #000;
       border: 1px solid var(--border);
-      margin: 8px 0;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+      display: grid;
+      gap: 8px;
     }
-    .timer-badge {
+    .search-input-box {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .search-input-box input {
+      background: #f8fafc;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: .88rem;
+    }
+    .chip-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .chip-strip::-webkit-scrollbar { display: none; }
+    .filter-chip {
+      white-space: nowrap;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: .8rem;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+      font-weight: 600;
+    }
+    .filter-chip.active-chip {
       background: var(--primary);
       color: #fff;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: .85rem;
-      font-weight: 700;
+      border-color: var(--primary);
     }
-    .section { display: none; }
-    .section.active { display: block; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .filter-chip.active-city-chip {
+      background: var(--alibaba);
+      color: #fff;
+      border-color: var(--alibaba);
+    }
+
+    /* Haraj Fast List Rows */
     .haraj-feed {
       display: grid;
       grid-template-columns: 1fr;
@@ -159,8 +171,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
+      gap: 10px;
+      padding: 11px 12px;
       border-bottom: 1px solid var(--border);
       background: #fff;
     }
@@ -168,48 +180,199 @@
     .haraj-row:last-child { border-bottom: none; }
     .haraj-row-main { flex: 1; min-width: 0; }
     .haraj-row-title {
-      margin: 0 0 4px;
-      font-size: 1.02rem;
-      color: var(--primary-dark);
+      margin: 0 0 3px;
+      font-size: .98rem;
+      color: var(--text);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
     .haraj-row-price {
       font-weight: 700;
       color: var(--success);
-      font-size: .92rem;
-      margin-bottom: 4px;
+      font-size: .9rem;
+      margin-bottom: 3px;
     }
-    .haraj-row-actions {
+    .haraj-row-meta {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 120px;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: .78rem;
+      color: var(--muted);
     }
     .haraj-row-thumb {
-      width: 82px;
-      height: 82px;
+      width: 78px;
+      height: 78px;
       object-fit: cover;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 1px solid var(--border);
-      background: #f1f5f9;
+      background: #e2e8f0;
       flex-shrink: 0;
     }
+    .haraj-row-btns {
+      display: flex;
+      gap: 6px;
+      margin-top: 7px;
+      flex-wrap: wrap;
+    }
+    .haraj-row-btns button {
+      padding: 5px 10px;
+      font-size: .79rem;
+    }
+
+    /* 30s Store Video Ad */
+    .ad-30-box {
+      background: var(--card);
+      border: 2px solid var(--alibaba);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .ad-30-box.active { display: block; }
+    .ad-30-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .ad-30-video {
+      width: 100%;
+      max-height: 240px;
+      border-radius: 10px;
+      background: #000;
+      border: 1px solid var(--border);
+      margin: 6px 0;
+    }
+    .timer-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 14px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
-      box-shadow: 0 1px 4px rgba(0,0,0,.04);
+      padding: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.04);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-    .card h3 { margin: 0 0 8px; font-size: 1.08rem; color: var(--primary-dark); }
-    .meta { color: var(--muted); font-size: .88rem; margin-bottom: 8px; }
-    .price-box { background: #f8fafc; padding: 8px 10px; border-radius: 8px; font-size: .9rem; margin: 10px 0; }
+    .card h3 { margin: 0 0 6px; font-size: 1.04rem; color: var(--primary-dark); }
+    .meta { color: var(--muted); font-size: .84rem; margin-bottom: 6px; }
+    .price-box { background: #f8fafc; padding: 8px 10px; border-radius: 8px; font-size: .86rem; margin: 8px 0; border: 1px solid #eef2f6; }
+
+    /* Alibaba Verified Store Tags */
+    .alibaba-supplier-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 6px 0;
+    }
+    .supplier-tag {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+      font-size: .75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* Alibaba Style Inbox & Chat */
+    .inbox-thread {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .inbox-thread:hover { border-color: var(--alibaba); }
+    .pinned-product-card {
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin: 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: .85rem;
+    }
+    .quick-replies-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 0 8px;
+      scrollbar-width: none;
+    }
+    .quick-replies-bar::-webkit-scrollbar { display: none; }
+    .quick-reply-btn {
+      white-space: nowrap;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: .78rem;
+      font-weight: 600;
+    }
+    .chat-box {
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 10px;
+      max-height: 270px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 8px 0;
+    }
+    .chat-bubble {
+      max-width: 86%;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px 12px 2px 12px;
+      padding: 8px 11px;
+      font-size: .88rem;
+      align-self: flex-start;
+    }
+    .chat-bubble.seller-msg {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      border-radius: 12px 12px 12px 2px;
+      align-self: flex-end;
+    }
+    .chat-bubble.quote-card-msg {
+      max-width: 96%;
+      align-self: center;
+      background: #ecfdf5;
+      border: 1.5px solid #34d399;
+      color: #064e3b;
+      border-radius: 12px;
+      width: 100%;
+    }
+    .chat-msg-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: .75rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    /* Forms & Stepper */
     .req-box {
       background: #f0fdf4;
       border: 1px solid #bbf7d0;
@@ -229,14 +392,14 @@
     .stepper-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      gap: 5px;
       margin-bottom: 10px;
     }
     .step-pill {
       text-align: center;
-      padding: 7px 6px;
+      padding: 6px 4px;
       border-radius: 8px;
-      font-size: .82rem;
+      font-size: .76rem;
       font-weight: 700;
       background: #e2e8f0;
       color: #475569;
@@ -246,11 +409,11 @@
     .store-step-panel { display: none; gap: 10px; }
     .store-step-panel.active { display: grid; }
     .deal-box {
-      background: #eff6ff;
-      border: 1px solid #93c5fd;
+      background: #fff7ed;
+      border: 1px solid #fdba74;
       border-radius: 10px;
-      padding: 12px;
-      margin: 10px 0;
+      padding: 11px;
+      margin: 10px 0 0;
       display: grid;
       gap: 8px;
     }
@@ -259,56 +422,56 @@
       border: 1px solid #4ade80;
       color: #14532d;
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       margin: 8px 0;
-      font-size: .9rem;
+      font-size: .85rem;
     }
     .store-banner {
       background: linear-gradient(135deg, #064e3b, #0f5132);
       color: #fff;
       border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
     .store-banner .meta { color: #d1fae5; }
     .product-thumb {
       width: 100%;
-      height: 150px;
+      height: 145px;
       object-fit: cover;
       border-radius: 8px;
       background: #f1f5f9;
       border: 1px solid var(--border);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .form-grid {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 18px;
+      padding: 16px;
       max-width: 780px;
       display: grid;
-      gap: 12px;
+      gap: 11px;
     }
-    label { display: grid; gap: 4px; font-size: .9rem; font-weight: 600; }
+    label { display: grid; gap: 4px; font-size: .88rem; font-weight: 600; }
     .checkbox-label {
       display: flex;
       align-items: flex-start;
       gap: 8px;
       font-weight: 600;
-      font-size: .9rem;
+      font-size: .86rem;
       background: #f8fafc;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: 8px;
       border: 1px solid var(--border);
     }
-    input, select, textarea { padding: 9px 12px; width: 100%; background: #fff; }
+    input, select, textarea { padding: 9px 11px; width: 100%; background: #fff; }
     .item-block {
       border: 1px solid #cbd5e1;
       background: #f8fafc;
       border-radius: 10px;
-      padding: 12px;
+      padding: 11px;
       display: grid;
-      gap: 10px;
+      gap: 9px;
     }
     .item-header {
       display: flex;
@@ -320,24 +483,26 @@
     }
     .media-inputs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 8px;
     }
-    .auth-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+    .auth-tabs { display: flex; gap: 8px; margin-bottom: 8px; }
     .auth-tabs button.active-auth {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
     }
-    .rules-list { margin: 8px 0 0; padding-right: 18px; display: grid; gap: 6px; }
+    .rules-list { margin: 8px 0 0; padding-right: 18px; display: grid; gap: 6px; font-size: .9rem; }
+
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, .65);
+      background: rgba(15, 23, 42, .68);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 12px;
       z-index: 80;
     }
     .modal-backdrop.open { display: flex; }
@@ -346,20 +511,20 @@
       border-radius: 14px;
       max-width: 680px;
       width: 100%;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
-      padding: 18px;
-      box-shadow: 0 12px 30px rgba(0,0,0,.22);
+      padding: 15px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.24);
     }
     .modal-media {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin: 12px 0;
+      gap: 8px;
+      margin: 10px 0;
     }
     .modal-media img {
       width: 100%;
-      height: 170px;
+      height: 160px;
       object-fit: cover;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -367,48 +532,18 @@
     .modal-media video {
       grid-column: 1 / -1;
       width: 100%;
-      max-height: 250px;
+      max-height: 240px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #000;
     }
-    .chat-box {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      border-radius: 10px;
-      padding: 12px;
-      max-height: 250px;
-      overflow-y: auto;
-      display: grid;
-      gap: 8px;
-      margin: 10px 0;
-    }
-    .chat-msg {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: .9rem;
-    }
-    .chat-msg.seller-msg { background: #eff6ff; border-color: #bfdbfe; }
-    .chat-msg.system-msg {
-      background: #ecfdf5;
-      border-color: #6ee7b7;
-      color: #065f46;
-      font-weight: 600;
-    }
-    .chat-msg-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: .78rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
+
+    /* Status Badges */
     .status-pill {
       display: inline-block;
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: .8rem;
+      font-size: .76rem;
       font-weight: 700;
     }
     .pending { background: #fef3c7; color: #92400e; }
@@ -416,17 +551,73 @@
     .rejected { background: #fee2e2; color: #991b1b; }
     .verified-badge { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
     .deal-serial-badge { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+
+    /* Fixed Bottom Mobile App Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 5px 4px;
+      z-index: 60;
+      box-shadow: 0 -2px 10px rgba(0,0,0,.06);
+    }
+    .bottom-nav-btn {
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 4px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: .73rem;
+      color: var(--muted);
+      font-weight: 700;
+      position: relative;
+    }
+    .bottom-nav-btn .nav-ico { font-size: 1.2rem; line-height: 1.1; }
+    .bottom-nav-btn.active-nav { color: var(--primary); }
+    .bottom-nav-btn.add-center-btn {
+      background: linear-gradient(135deg, var(--alibaba), #ea580c);
+      color: #fff;
+      border-radius: 12px;
+      margin: 0 4px;
+      padding: 5px 2px;
+    }
+    .nav-badge {
+      position: absolute;
+      top: 1px;
+      left: 22%;
+      background: var(--danger);
+      color: #fff;
+      font-size: .68rem;
+      padding: 0 5px;
+      border-radius: 999px;
+      min-width: 16px;
+      text-align: center;
+    }
+
     .toast {
       position: fixed;
-      bottom: 20px;
-      left: 20px;
+      bottom: 84px;
+      left: 16px;
+      right: 16px;
+      max-width: 460px;
+      margin: 0 auto;
       background: #0f172a;
       color: #fff;
-      padding: 10px 16px;
-      border-radius: 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
       z-index: 99;
       display: none;
-      font-size: .9rem;
+      font-size: .88rem;
+      text-align: center;
     }
     .admin-row {
       border-bottom: 1px solid var(--border);
@@ -447,51 +638,35 @@
       margin-top: 6px;
       background: #fff;
     }
-    @media (max-width: 640px) {
-      .haraj-row { flex-wrap: wrap; }
-      .haraj-row-actions { flex-direction: row; width: 100%; }
-      .haraj-row-actions button { flex: 1; }
-    }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
       <div class="brand">
-        <h1>أمان حراج و متجر اليمن الضامن</h1>
-        <small>منصة موثوقة للبيع والشراء والضمان المالي</small>
+        <h1>أمان — حراج ومتجر اليمن الضامن</h1>
+        <small>سرعة الحراج + توثيق ودردشة المتاجر والضمان المالي</small>
       </div>
-      <nav>
-        <button class="btn-outline-light" onclick="showTab('hraj')">الحراج</button>
-        <button class="btn-outline-light" onclick="showTab('stores')">المتاجر</button>
-        <button class="btn-outline-light" onclick="showTab('add-hraj')">+ إضافة إعلان حراج</button>
-        <button class="btn-outline-light" onclick="showTab('add-store')">+ تسجيل متجر (بخطوات التوثيق)</button>
-        <button class="btn-outline-light" onclick="showTab('store-ad-request')">إعلان متجر (30ث)</button>
+      <div class="top-actions">
         <button class="btn-outline-light" onclick="showTab('rules')">القوانين</button>
-        <a id="headerAdminWaBtn" class="btn-link btn-wa" href="#" target="_blank" rel="noopener noreferrer">واتساب الإدارة</a>
-        <button id="navAccountBtn" class="btn-outline-light" onclick="showTab('account')">حسابي / دخول</button>
-        <button id="navAdminBtn" class="btn-primary" onclick="openAdminGate()">الإدارة</button>
-      </nav>
+        <a id="headerAdminWaBtn" class="btn-link btn-wa" style="padding:6px 10px;font-size:.8rem;" href="#" target="_blank" rel="noopener noreferrer">واتساب الإدارة</a>
+        <button id="navAdminBtn" class="btn-primary" style="padding:6px 10px;font-size:.8rem;" onclick="openAdminGate()">الإدارة</button>
+      </div>
     </div>
   </header>
 
   <main>
-    <div class="demo-bar">
-      <div><strong>بيانات المعاينة:</strong> معروضة مبدئياً لتجربة المعارض والمحادثات والرقم التسلسلي لكل بيعة وتأكيد الاتفاق.</div>
-      <button type="button" onclick="resetDemoSeedData()" style="padding:5px 10px;font-size:.82rem;">استعادة بيانات المعاينة</button>
-    </div>
-
     <div class="escrow-banner">
       <div class="escrow-top-row">
         <div>
-          <strong>حساب الضمان الأساسي:</strong>
+          <strong>الضمان الرسمي:</strong>
           <span id="bannerPrimaryBankName">المشقاص</span> —
           <strong id="bannerPrimaryBankAccount">254223152</strong>
         </div>
-        <div><strong>العمولة:</strong> 5% عامة | 1.5% للعقارات والمركبات</div>
+        <div><strong>العمولة:</strong> 5% عامة | 1.5% عقارات ومركبات</div>
       </div>
       <div id="bannerExtraBanks" class="bank-chips"></div>
-      <div id="bannerAdminPhones" class="meta" style="margin:0;color:#78350f;"></div>
+      <div id="bannerAdminPhones" class="meta" style="margin:0;color:#78350f;font-size:.78rem;"></div>
     </div>
 
     <section id="ad30Container" class="ad-30-box" aria-live="polite">
@@ -502,91 +677,119 @@
         </div>
         <div>
           <span class="timer-badge" id="ad30Timer">30ث</span>
-          <button onclick="nextAd30()" style="padding:4px 10px;font-size:.82rem;margin-right:6px;">تخطي</button>
+          <button onclick="nextAd30()" style="padding:3px 9px;font-size:.78rem;margin-right:4px;">تخطي</button>
         </div>
       </div>
       <video id="ad30VideoPlayer" class="ad-30-video" controls autoplay muted playsinline></video>
-      <p id="ad30Text" style="margin:6px 0;"></p>
+      <p id="ad30Text" style="margin:5px 0;font-size:.88rem;"></p>
       <div id="ad30LinkWrap"></div>
     </section>
 
+    <!-- 1. HARAJ TAB (Haraj Fast Feed + Horizontal Filters) -->
     <section id="tab-hraj" class="section active">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-        <h2 style="margin:0;">إعلانات الحراج المعتمدة</h2>
-        <button class="btn-success" onclick="showTab('add-hraj')">+ إضافة إعلان حراج</button>
+      <div class="search-filter-wrap">
+        <div class="search-input-box">
+          <input type="search" id="hrajSearchInput" placeholder="ابحث في الحراج (سيارة، عقار، جهاز، طيور، أثاث...)" oninput="renderListings()" />
+        </div>
+        <div class="chip-strip" id="hrajCatChips">
+          <button type="button" class="filter-chip active-chip" onclick="setHrajCategoryFilter('all', this)">الكل</button>
+          <button type="button" class="filter-chip" onclick="setHrajCategoryFilter('vehicles', this)">مركبات (1.5%)</button>
+          <button type="button" class="filter-chip" onclick="setHrajCategoryFilter('real_estate', this)">عقارات (1.5%)</button>
+          <button type="button" class="filter-chip" onclick="setHrajCategoryFilter('general', this)">عام / أجهزة / مواشي (5%)</button>
+        </div>
+        <div class="chip-strip" id="hrajCityChips">
+          <button type="button" class="filter-chip active-city-chip" onclick="setHrajCityFilter('all', this)">كل المدن</button>
+          <button type="button" class="filter-chip" onclick="setHrajCityFilter('المكلا', this)">المكلا</button>
+          <button type="button" class="filter-chip" onclick="setHrajCityFilter('صنعاء', this)">صنعاء</button>
+          <button type="button" class="filter-chip" onclick="setHrajCityFilter('عدن', this)">عدن</button>
+          <button type="button" class="filter-chip" onclick="setHrajCityFilter('تعز', this)">تعز</button>
+          <button type="button" class="filter-chip" onclick="setHrajCityFilter('إب', this)">إب</button>
+          <button type="button" class="filter-chip" onclick="setHrajCityFilter('سيئون', this)">سيئون</button>
+        </div>
       </div>
+
       <div id="hrajList" class="haraj-feed"></div>
     </section>
 
+    <!-- 2. STORES TAB (Alibaba Verified Suppliers & Showrooms) -->
     <section id="tab-stores" class="section">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-        <h2 style="margin:0;">معارض المتاجر المعتمدة</h2>
-        <button class="btn-verify" onclick="showTab('add-store')">+ تسجيل متجر وتوثيق النشاط</button>
+        <h2 style="margin:0;font-size:1.15rem;">معارض المتاجر الموثقة (نمط علي بابا)</h2>
+        <div style="display:flex;gap:6px;">
+          <button class="btn-primary" style="padding:6px 10px;font-size:.82rem;" onclick="showTab('store-ad-request')">إعلان فيديو 30ث</button>
+          <button class="btn-verify" style="padding:6px 10px;font-size:.82rem;" onclick="showTab('add-store')">+ تسجيل متجر</button>
+        </div>
       </div>
-      <p class="meta">اضغط على «دخول معرض المتجر» لاستعراض منتجات المتجر ومواصفاتها وصورها وفيديوهاتها وبدء محادثة برقم صفقة تسلسلي.</p>
       <div id="storesList" class="grid"></div>
     </section>
 
+    <!-- STORE SHOWROOM -->
     <section id="tab-store-showroom" class="section">
-      <div style="margin-bottom:12px;">
+      <div style="margin-bottom:10px;">
         <button onclick="showTab('stores')">← العودة إلى المتاجر</button>
       </div>
       <div id="storeShowroomBanner" class="store-banner"></div>
-      <h3>منتجات وأصناف المعرض</h3>
+      <h3 style="margin:0 0 10px;">كتالوج منتجات وأصناف المعرض</h3>
       <div id="storeShowroomProducts" class="grid"></div>
     </section>
 
+    <!-- 3. MESSAGES & DEALS INBOX (Alibaba Trade Messenger) -->
+    <section id="tab-messages" class="section">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <h2 style="margin:0;font-size:1.15rem;">المحادثات والصفقات (Trade Messenger)</h2>
+        <span class="status-pill deal-serial-badge">نظام الضمان التسلسلي AMAN</span>
+      </div>
+      <p class="meta">جميع مفاوضاتك وعروض الأسعار وتأكيد الاتفاقيات مع البائعين والمتاجر محفوظة هنا برقم صفقة تسلسلي.</p>
+      <div id="userInboxList"></div>
+    </section>
+
+    <!-- RULES -->
     <section id="tab-rules" class="section">
-      <h2>قوانين وضوابط منصة أمان — البائع والمشتري والنقل والمتاجر</h2>
-      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));">
+      <h2 style="font-size:1.15rem;">قوانين وضوابط منصة أمان</h2>
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));">
         <article class="card">
           <div>
-            <h3>1. قوانين والتزامات البائع (الحراج والمتاجر)</h3>
+            <h3>1. قوانين البائع والمتاجر</h3>
             <ul class="rules-list">
-              <li><strong>المصداقية والوضوح:</strong> يلتزم البائع بوصف السلعة وصفاً دقيقاً وأميناً، وبيان أي عيوب أو ملاحظات بوضوح، وإرفاق صور وفيديو حقيقي للمنتج المعروض.</li>
-              <li><strong>التحقق والسرية:</strong> يقدم بائع الحراج صورة الهوية الوطنية والعنوان ورقم التواصل للإدارة فقط (وتبقى محجوبة تماماً عن الزوار).</li>
-              <li><strong>توثيق المتاجر (نظام التحقق التجاري):</strong> يلتزم صاحب المتجر بتقديم السجل التجاري / رخصة النشاط، وهوية المالك، وإثبات عنوان مقر المتجر الفعلي، ومطابقة اسم المستفيد البنكي للحصول على شارة <strong>«متجر موثق ✓»</strong>.</li>
-              <li><strong>الالتزام بالاتفاق:</strong> يُحظر البيع خارج محادثة المنصة للتهرب من الضمان، ولا تُسلَّم مستحقات البائع من حساب الضمان إلا بعد استلام المشتري ومطابقة المواصفات.</li>
+              <li><strong>المصداقية:</strong> وصف السلعة بدقة وإرفاق صور حقيقية للمنتج.</li>
+              <li><strong>التحقق السري:</strong> صورة الهوية والسجل التجاري والعنوان تُحفظ للإدارة فقط ولا تظهر للزوار.</li>
+              <li><strong>شارة التوثيق:</strong> تُمنح للمتاجر والبائعين بعد مطابقة الوثائق ومقر النشاط.</li>
             </ul>
           </div>
         </article>
-
         <article class="card">
           <div>
-            <h3>2. قوانين وحقوق المشتري والضمان المالي</h3>
+            <h3>2. حقوق المشتري والضمان المالي</h3>
             <ul class="rules-list">
-              <li><strong>تثبيت الاتفاق برقم تسلسلي:</strong> تتم جميع المفاوضات وتثبيت السعر وشروط التسليم داخل محادثة الموقع تحت رقم صفقة تسلسلي <strong>(AMAN-xxxx)</strong>.</li>
-              <li><strong>التحويل لحساب الضمان المعتمد:</strong> يُحوّل المشتري مبلغ الصفقة إلى حساب الضمان الرسمي للمنصة (<strong>المشقاص: 254223152</strong> أو الحسابات المعتمدة في الإدارة) مع إرسال إشعار الحوالة.</li>
-              <li><strong>تصوير فتح الطرد (Unboxing):</strong> يُلزم المشتري بتصوير فيديو واضح ومتواصل لحظة استلام الطرد من الناقل وفتحه وفحص محتوياته لضمان حقه الكامل في الاسترجاع أو الاعتراض عند وجود اختلاف أو تلف.</li>
-              <li><strong>تأكيد الاستلام:</strong> بعد فحص السلعة ومطابقتها للمتفق عليه، يؤكد المشتري الاستلام ليتم تحويل المبلغ للبائع مخصوماً منه عمولة المنصة (<strong>5%</strong> عامة، <strong>1.5%</strong> للعقارات والمركبات).</li>
+              <li><strong>تثبيت الاتفاق:</strong> يتم داخل دردشة المنصة برقم تسلسلي <strong>(AMAN-xxxx)</strong>.</li>
+              <li><strong>التحويل للضمان:</strong> عبر حساب الضمان الرسمي المعتمد وإرفاق إشعار الحوالة.</li>
+              <li><strong>فيديو فتح الطرد:</strong> يُصور المشتري لحظة استلام وفتح الطرد لضمان حقه الكامل.</li>
             </ul>
           </div>
         </article>
-
         <article class="card">
           <div>
-            <h3>3. قوانين النقل والتوصيل والشحن بين المحافظات</h3>
+            <h3>3. قوانين النقل والشحن</h3>
             <ul class="rules-list">
-              <li><strong>التحقق من السائق / شركة النقل:</strong> يُشترط تسجيل بيانات الناقل (الاسم، رقم الهاتف، رقم اللوحة أو مكتب النقل المعتمد) وتوثيق تسليم الشحنة داخل محادثة الصفقة.</li>
-              <li><strong>التغليف وحالة التسليم:</strong> يلتزم البائع بتغليف السلعة تغليفاً آمناً يمنع الكسر أو التلف أثناء النقل، وتصويرها قبل التسليم للناقل.</li>
-              <li><strong>مسؤولية النقل:</strong> يتحمل الناقل مسؤولية سلامة الطرد من لحظة الاستلام من البائع وحتى التسليم للمشتري، ولا تُسلم الشحنة إلا لصاحب الرقم المعتمد في الصفقة.</li>
-              <li><strong>فض النزاعات:</strong> في حال تأخر الشحنة أو وجود تلف أثناء النقل، تُراجع الإدارة فيديو ما قبل الشحن وفيديو فتح الطرد لدى المشتري للفصل العادل وحفظ حقوق الجميع.</li>
+              <li><strong>توثيق الناقل:</strong> تسجيل بيانات السائق أو مكتب النقل داخل محادثة الصفقة.</li>
+              <li><strong>التغليف الآمن:</strong> مسؤولية البائع قبل التسليم للناقل، ومسؤولية الناقل حتى التسليم.</li>
             </ul>
           </div>
         </article>
       </div>
     </section>
 
+    <!-- 4. ACCOUNT -->
     <section id="tab-account" class="section">
-      <h2>حساب المستخدم — الدخول أو التسجيل برقم الهاتف</h2>
-      <div id="signedInCard" class="card" style="display:none;max-width:600px;margin-bottom:16px;">
+      <h2 style="font-size:1.15rem;">حسابي — الدخول أو التسجيل برقم الهاتف</h2>
+      <div id="signedInCard" class="card" style="display:none;max-width:600px;margin-bottom:14px;">
         <div>
           <span class="status-pill approved">مسجل الدخول</span>
           <h3 id="accountDisplayName" style="margin-top:8px;"></h3>
           <div id="accountPhoneText" class="meta"></div>
           <div id="accountEmailText" class="meta"></div>
         </div>
-        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn-success" onclick="showTab('add-hraj')">+ إضافة إعلان حراج</button>
           <button class="btn-verify" onclick="showTab('add-store')">+ تسجيل متجر</button>
           <button class="btn-danger" onclick="signOutUser()">تسجيل الخروج</button>
@@ -599,7 +802,7 @@
           <button type="button" id="tabBtnRegister" onclick="switchAuthMode('register')">إنشاء حساب برقم الهاتف</button>
         </div>
 
-        <form id="loginForm" style="display:grid;gap:12px;">
+        <form id="loginForm" style="display:grid;gap:11px;">
           <label>رقم الهاتف
             <input type="tel" id="loginPhone" required placeholder="7xxxxxxxx أو 9677xxxxxxxx" />
           </label>
@@ -612,7 +815,7 @@
           <button type="submit" class="btn-primary">دخول إلى حسابي</button>
         </form>
 
-        <form id="registerForm" style="display:none;gap:12px;">
+        <form id="registerForm" style="display:none;gap:11px;">
           <label>الاسم الكامل أو اسم التاجر / المتجر
             <input type="text" id="regName" required placeholder="مثال: مثنى محمد أو متجر النور" />
           </label>
@@ -630,9 +833,10 @@
       </div>
     </section>
 
+    <!-- ADD HARAJ AD -->
     <section id="tab-add-hraj" class="section">
-      <h2>إضافة إعلان حراج (نموذج مستقل لبائعي الحراج)</h2>
-      <p class="meta">هذا القسم مخصص لإعلانات الحراج الفردية فقط. بيانات الهوية والعنوان ورقم التواصل سرّية للإدارة ولا تظهر للزوار.</p>
+      <h2 style="font-size:1.15rem;">إضافة إعلان حراج سريع</h2>
+      <p class="meta">يتم ضغط الصور تلقائياً لسرعة النشر على الجوال. بيانات الهوية والعنوان سرّية للإدارة فقط.</p>
       <form id="hrajForm" class="form-grid">
         <label>فئة الإعلان (تحدد نسبة العمولة تلقائياً)
           <select id="hrajCategory" onchange="updateHrajCommissionPreview()">
@@ -652,26 +856,26 @@
         </label>
         <div id="hrajCommissionPreview" class="price-box">العمولة المقدرة: 0</div>
         <label>وصف ومواصفات السلعة المعروضة
-          <textarea id="hrajDesc" rows="3" required placeholder="اكتب تفاصيل السلعة، الحالة، الموديل، وأي ملاحظات..."></textarea>
+          <textarea id="hrajDesc" rows="3" required placeholder="اكتب تفاصيل السلعة، الحالة، الموديل..."></textarea>
         </label>
 
         <div class="item-block">
-          <strong>صور وفيديو المنتج المعروض في الحراج (مطلوبة للمعاينة):</strong>
+          <strong>صور وفيديو المنتج المعروض:</strong>
           <div class="media-inputs">
             <label>صورة المنتج 1 (ملف أو رابط)
               <input type="text" id="hrajProdImg1Url" placeholder="https://... رابط الصورة 1" />
               <input type="file" accept="image/*" onchange="readSingleMedia(this, 'hrajProdImg1')" />
             </label>
-            <label>صورة المنتج 2 (ملف أو رابط)
+            <label>صورة المنتج 2 (اختياري)
               <input type="text" id="hrajProdImg2Url" placeholder="https://... رابط الصورة 2" />
               <input type="file" accept="image/*" onchange="readSingleMedia(this, 'hrajProdImg2')" />
             </label>
-            <label>فيديو المنتج (رابط مباشر — يُنصح برابط لتخفيف الذاكرة)
+            <label>فيديو المنتج (رابط مباشر mp4)
               <input type="text" id="hrajProdVidUrl" placeholder="https://... رابط الفيديو (mp4)" />
               <input type="file" accept="video/*" onchange="readSingleMedia(this, 'hrajProdVid')" />
             </label>
           </div>
-          <div id="hrajMediaStatus" class="meta" style="margin:0;">أرفق صورة واحدة على الأقل (يتم ضغط الصور تلقائياً لمنع تعليق الجوال)</div>
+          <div id="hrajMediaStatus" class="meta" style="margin:0;">أرفق صورة واحدة على الأقل (تُضغط تلقائياً لمنع تعليق الجوال)</div>
         </div>
 
         <div class="req-box">
@@ -690,17 +894,16 @@
 
         <label class="checkbox-label">
           <input type="checkbox" id="acceptHrajRules" required />
-          <span>أقر بالالتزام بقوانين البائع والمشتري والنقل في منصة أمان، وصحة الصور والفيديو والهوية المرفقة، وإتمام الاتفاق والضمان داخل المنصة.</span>
+          <span>أقر بالالتزام بقوانين البائع والمشتري والنقل في منصة أمان، وصحة البيانات والهوية المرفقة.</span>
         </label>
 
         <button type="submit" id="hrajSubmitBtn" class="btn-success">نشر إعلان الحراج الآن</button>
       </form>
     </section>
 
+    <!-- ADD STORE (ALIBABA 4-STEP VERIFICATION) -->
     <section id="tab-add-store" class="section">
-      <h2>تسجيل متجر معتمد (خطوات التوثيق الكاملة على غرار AliExpress / Alibaba)</h2>
-      <p class="meta">يتم تسجيل المتجر عبر 4 خطوات واضحة: نوع النشاط التجاري ← بيانات المتجر والمقر ← مستندات التحقق القانوني ← كتالوج المنتجات.</p>
-
+      <h2 style="font-size:1.15rem;">تسجيل متجر معتمد (خطوات توثيق علي بابا)</h2>
       <div class="form-grid">
         <div class="stepper-bar">
           <div id="stPill1" class="step-pill active-step">1. نوع النشاط</div>
@@ -715,16 +918,16 @@
             <label>صفة المتجر / المنشأة
               <select id="storeEntityType">
                 <option value="home_project">متجر أصحاب مشاريع البيوت / أسر منتجة</option>
-                <option value="household_store">متجر منزلي / منتجات يدوية ومأكولات منزلية</option>
+                <option value="household_store">متجر منزلي / منتجات يدوية ومأكولات</option>
                 <option value="trading_company">مؤسسة / شركة تجارية</option>
                 <option value="factory_workshop">مصنع / ورشة إنتاج</option>
                 <option value="retail_showroom">معرض بيع بالتجزئة / جملة</option>
                 <option value="authorized_distributor">وكيل / موزع معتمد</option>
               </select>
             </label>
-            <label>التخصص الرئيسي للمتجر (تحدد نسبة العمولة)
+            <label>التخصص الرئيسي للمتجر
               <select id="storeCategory" onchange="updateStoreCommissionPreview()">
-                <option value="general">تجارة عامة / إلكترونيات / معدات / مواد غذائية (عمولة 5%)</option>
+                <option value="general">تجارة عامة / إلكترونيات / معدات / أغذية (عمولة 5%)</option>
                 <option value="real_estate">مكتب عقاري / تطوير عقاري (عمولة 1.5%)</option>
                 <option value="vehicles">معرض سيارات / مركبات / معدات ثقيلة (عمولة 1.5%)</option>
               </select>
@@ -752,7 +955,7 @@
               </label>
             </div>
             <label>عنوان موقع المتجر / المستودع الفعلي بالتفصيل
-              <input type="text" id="storeLocationAddress" placeholder="المدينة / الحي / الشارع / اسم المبنى أو السوق" />
+              <input type="text" id="storeLocationAddress" placeholder="المدينة / الحي / الشارع / اسم المبنى" />
             </label>
             <label>نبذة تعريفية عن المتجر، منتجاته، وسياسة الضمان والتوريد
               <textarea id="storeDesc" rows="3" placeholder="اكتب تعريفاً احترافياً يظهر للعملاء في واجهة معرض متجرك..."></textarea>
@@ -765,19 +968,19 @@
 
           <div id="storeStep3" class="store-step-panel">
             <div class="req-box-store">
-              <strong>الخطوة 3: التحقق التجاري (Business Verification — سرّي للإدارة ولا يُعرض للزوار)</strong>
+              <strong>الخطوة 3: التحقق التجاري (سرّي للإدارة ولا يُعرض للزوار)</strong>
               <label>رقم السجل التجاري أو رخصة مزاولة المهنة
                 <input type="text" id="storeCommercialReg" placeholder="أدخل رقم السجل التجاري / الترخيص" />
               </label>
-              <label>صورة السجل التجاري أو رخصة النشاط (ملف صورة)
+              <label>صورة السجل التجاري أو رخصة النشاط
                 <input type="file" id="storeRegDocFile" accept="image/*" onchange="readSingleMedia(this, 'storeRegDoc')" />
               </label>
               <div id="storeRegDocStatus" class="meta" style="margin:0;">لم يتم إرفاق صورة السجل التجاري بعد</div>
 
-              <label>الاسم الكامل للمالك / المفوض بالتوقيع ورقم هويته
+              <label>الاسم الكامل للمالك ورقم هويته
                 <input type="text" id="storeOwnerIdText" placeholder="الاسم الرباعي + رقم الهوية الوطنية / الجواز" />
               </label>
-              <label>صورة هوية المالك / المفوض (سرّية للإدارة)
+              <label>صورة هوية المالك (سرّية للإدارة)
                 <input type="file" id="storeOwnerIdFile" accept="image/*" onchange="readSingleMedia(this, 'storeIdDoc')" />
               </label>
               <div id="storeIdFileStatus" class="meta" style="margin:0;">لم يتم إرفاق صورة هوية المالك بعد</div>
@@ -794,15 +997,14 @@
 
           <div id="storeStep4" class="store-step-panel">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-              <strong>الخطوة 4: كتالوج أصناف ومنتجات المتجر (مواصفات + صورتان + فيديو)</strong>
+              <strong>الخطوة 4: كتالوج أصناف ومنتجات المتجر</strong>
               <button type="button" class="btn-primary" onclick="addCatalogRow()">+ إضافة صنف</button>
             </div>
-            <p class="meta">أضف منتجات متجرك مع مواصفاتها وصورتين وفيديو لكل صنف ليتمكن المشترون من تصفح معرضك.</p>
-            <div id="catalogItemsContainer" style="display:grid;gap:12px;"></div>
+            <div id="catalogItemsContainer" style="display:grid;gap:10px;"></div>
 
             <label class="checkbox-label">
               <input type="checkbox" id="acceptStoreRules" />
-              <span>أقر بصحة السجل التجاري وبيانات المالك ومقر المتجر، والالتزام بقوانين البائع والمشتري والنقل والضمان المالي في منصة أمان.</span>
+              <span>أقر بصحة السجل التجاري وبيانات المالك ومقر المتجر، والالتزام بقوانين والضمان المالي في منصة أمان.</span>
             </label>
 
             <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
@@ -814,9 +1016,9 @@
       </div>
     </section>
 
+    <!-- STORE 30S VIDEO AD -->
     <section id="tab-store-ad-request" class="section">
-      <h2>طلب إعلان فيديو قصير للمتجر (مدة العرض 30 ثانية)</h2>
-      <p class="meta">يُرفع الفيديو القصير (حتى 30 ثانية) ويُرسل للإدارة ولا يظهر للزوار إلا بعد اعتمادك له وتأكيد تحويل الدفع إلى أحد حسابات الضمان المعتمدة.</p>
+      <h2 style="font-size:1.15rem;">طلب إعلان فيديو قصير للمتجر (30 ثانية)</h2>
       <form id="storeAdForm" class="form-grid">
         <label>اسم المتجر
           <input type="text" id="adStoreName" required placeholder="اسم المتجر المعتمد" />
@@ -824,7 +1026,7 @@
         <label>تحميل ملف الفيديو القصير (حد أقصى 30 ثانية)
           <input type="file" id="adVideoFile" accept="video/*" onchange="handleAdVideoFileUpload(this)" />
         </label>
-        <label>أو رابط مباشر لفيديو قصير (اختياري في حال عدم رفع ملف)
+        <label>أو رابط مباشر لفيديو قصير
           <input type="url" id="adVideoUrl" placeholder="https://example.com/short-ad.mp4" />
         </label>
         <div id="adVideoUploadPreviewBox" style="display:none;">
@@ -845,48 +1047,52 @@
         </label>
         <label class="checkbox-label">
           <input type="checkbox" id="acceptAdRules" required />
-          <span>أقر بأن الفيديو لا يتجاوز 30 ثانية وأن مرجع الدفع يخص حساب الضمان المعتمد ومحتوى الإعلان مطابق لقوانين المنصة.</span>
+          <span>أقر بأن الفيديو لا يتجاوز 30 ثانية وأن مرجع الدفع يخص حساب الضمان المعتمد.</span>
         </label>
         <button type="submit" class="btn-primary">إرسال طلب فيديو الإعلان للمراجعة</button>
       </form>
     </section>
 
+    <!-- ADMIN PANEL -->
     <section id="tab-admin" class="section">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-        <h2>لوحة إدارة منصة أمان (جلسة محمية للمسؤول فقط)</h2>
-        <button class="btn-danger" onclick="logoutAdmin()">قفل الإدارة والخروج</button>
+        <h2 style="margin:0;font-size:1.15rem;">لوحة إدارة منصة أمان</h2>
+        <div style="display:flex;gap:6px;">
+          <button type="button" onclick="resetDemoSeedData()">استعادة بيانات المعاينة</button>
+          <button class="btn-danger" onclick="logoutAdmin()">قفل الإدارة</button>
+        </div>
       </div>
 
-      <div class="card" style="margin-bottom:18px;">
+      <div class="card" style="margin-bottom:16px;">
         <h3>1. إعدادات أرقام التواصل وواتساب الإدارة</h3>
         <form id="adminContactSettingsForm" style="display:grid;gap:10px;">
           <div class="media-inputs">
-            <label>رقم واتساب الإدارة الأساسي (بصيغة دولية مثل 9677xxxxxxxx)
+            <label>رقم واتساب الإدارة الأساسي
               <input type="text" id="adminPrimaryWaInput" required placeholder="967770000000" />
             </label>
-            <label>وصف / اسم رقم الإدارة الأساسي
+            <label>وصف / اسم رقم الإدارة
               <input type="text" id="adminPrimaryWaLabel" placeholder="الإدارة العامة — أمان" />
             </label>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;">
-            <label style="flex:1;min-width:170px;">إضافة رقم تواصل آخر (اسم / قسم)
+            <label style="flex:1;min-width:160px;">إضافة رقم تواصل آخر (اسم / قسم)
               <input type="text" id="newExtraPhoneLabel" placeholder="مثال: قسم التحقق والضمان" />
             </label>
-            <label style="flex:1;min-width:170px;">رقم الهاتف / الواتساب الإضافي
+            <label style="flex:1;min-width:160px;">رقم الهاتف / الواتساب الإضافي
               <input type="text" id="newExtraPhoneNumber" placeholder="9677xxxxxxxx" />
             </label>
             <button type="button" class="btn-primary" onclick="addExtraAdminPhone()">+ إضافة رقم</button>
           </div>
           <div id="adminExtraPhonesList"></div>
-          <button type="submit" class="btn-success" style="max-width:260px;">حفظ إعدادات أرقام الإدارة</button>
+          <button type="submit" class="btn-success" style="max-width:250px;">حفظ إعدادات أرقام الإدارة</button>
         </form>
       </div>
 
-      <div class="card" style="margin-bottom:18px;">
+      <div class="card" style="margin-bottom:16px;">
         <h3>2. إعدادات حساب المشقاص والحسابات البنكية للضمان</h3>
         <form id="adminBankSettingsForm" style="display:grid;gap:10px;">
           <div class="media-inputs">
-            <label>اسم الحساب الأساسي (مثال: المشقاص أو اسم المستفيد)
+            <label>اسم الحساب الأساسي
               <input type="text" id="adminPrimaryBankNameInput" required placeholder="المشقاص" />
             </label>
             <label>رقم الحساب الأساسي
@@ -894,40 +1100,70 @@
             </label>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;">
-            <label style="flex:1;min-width:170px;">إضافة بنك / محفظة أخرى (اسم البنك والحساب)
+            <label style="flex:1;min-width:160px;">إضافة بنك / محفظة أخرى
               <input type="text" id="newExtraBankName" placeholder="مثال: بنك الكريمي — مؤسسة أمان" />
             </label>
-            <label style="flex:1;min-width:170px;">رقم الحساب البنكي / المحفظة
+            <label style="flex:1;min-width:160px;">رقم الحساب البنكي / المحفظة
               <input type="text" id="newExtraBankNumber" placeholder="رقم الحساب" />
             </label>
             <button type="button" class="btn-primary" onclick="addExtraBankAccount()">+ إضافة حساب بنكي</button>
           </div>
           <div id="adminExtraBanksList"></div>
-          <button type="submit" class="btn-success" style="max-width:260px;">حفظ إعدادات الحسابات البنكية</button>
+          <button type="submit" class="btn-success" style="max-width:250px;">حفظ إعدادات الحسابات البنكية</button>
         </form>
       </div>
 
-      <div class="card" style="margin-bottom:18px;">
+      <div class="card" style="margin-bottom:16px;">
         <h3>3. مراجعة المحادثات والصفقات برقم البيعة التسلسلي</h3>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-          <input type="text" id="adminDealSearchInput" placeholder="ابحث برقم البيعة التسلسلي (مثال: AMAN-1001) أو اسم الإعلان..." oninput="renderAdminPanels()" style="max-width:380px;" />
+          <input type="text" id="adminDealSearchInput" placeholder="ابحث برقم البيعة التسلسلي (مثال: AMAN-1001)..." oninput="renderAdminPanels()" style="max-width:360px;" />
         </div>
         <div id="adminChatsSummary"></div>
       </div>
 
-      <div class="card" style="margin-bottom:18px;">
-        <h3>4. طلبات إعلانات الفيديو القصيرة للمتاجر (30 ثانية) — بانتظار الموافقة وتأكيد الدفع</h3>
+      <div class="card" style="margin-bottom:16px;">
+        <h3>4. طلبات إعلانات الفيديو القصيرة للمتاجر (30 ثانية)</h3>
         <div id="adminAdsList"></div>
       </div>
 
       <div class="card">
         <h3>5. مراجعة والتحقق والتوثيق — المتاجر وإعلانات الحراج</h3>
-        <p class="meta">الرقم وصورة الهوية والعنوان والسجل التجاري وهوية المالك تظهر هنا للإدارة فقط ولا تُعرض للزوار.</p>
         <div id="adminListingsList"></div>
       </div>
     </section>
   </main>
 
+  <!-- Quick Add Modal (Haraj vs Store) -->
+  <div id="quickAddModal" class="modal-backdrop" onclick="closeModalByBackdrop(event, 'quickAddModal')">
+    <div class="modal-card" style="max-width:440px;" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;">ماذا تريد أن تضيف؟</h3>
+        <button onclick="closeModal('quickAddModal')">✕</button>
+      </div>
+      <div style="display:grid;gap:10px;">
+        <button class="btn-success" style="padding:14px;justify-content:flex-start;text-align:right;" onclick="closeModal('quickAddModal');showTab('add-hraj')">
+          <div>
+            <div>📢 إضافة إعلان حراج سريع (للأفراد)</div>
+            <small style="font-weight:400;opacity:.9;">نشر سلعة مع ضغط الصور التلقائي ورقم صفقة ضامن</small>
+          </div>
+        </button>
+        <button class="btn-verify" style="padding:14px;justify-content:flex-start;text-align:right;" onclick="closeModal('quickAddModal');showTab('add-store')">
+          <div>
+            <div>🏪 تسجيل متجر موثق (نمط علي بابا)</div>
+            <small style="font-weight:400;opacity:.9;">معرض متكامل بكتالوج منتجات وشارة توثيق تجاري</small>
+          </div>
+        </button>
+        <button class="btn-primary" style="padding:12px;justify-content:flex-start;text-align:right;" onclick="closeModal('quickAddModal');showTab('store-ad-request')">
+          <div>
+            <div>🎬 طلب إعلان فيديو متجر (30 ثانية)</div>
+            <small style="font-weight:400;opacity:.9;">عرض ترويجي مميز أعلى الصفحة الرئيسية</small>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Details Modal -->
   <div id="productModal" class="modal-backdrop" onclick="closeModalByBackdrop(event, 'productModal')">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
@@ -937,70 +1173,107 @@
       <div id="modalProdMeta" class="meta" style="margin-top:6px;"></div>
       <div id="modalProdMedia" class="modal-media"></div>
       <div class="price-box">
-        <strong>المواصفات:</strong>
-        <p id="modalProdSpecs" style="margin:6px 0 0;"></p>
+        <strong>المواصفات والتفاصيل:</strong>
+        <p id="modalProdSpecs" style="margin:5px 0 0;"></p>
       </div>
       <div id="modalProdSeller" class="meta"></div>
       <div id="modalProdChatAction" style="margin-top:10px;"></div>
     </div>
   </div>
 
+  <!-- Alibaba-Style Trade Messenger Modal -->
   <div id="chatModal" class="modal-backdrop" onclick="closeModalByBackdrop(event, 'chatModal')">
     <div class="modal-card" onclick="event.stopPropagation()">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
         <div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <h3 id="chatModalTitle" style="margin:0;color:var(--chat);">محادثة الاتفاق داخل أمان</h3>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <h3 id="chatModalTitle" style="margin:0;color:var(--chat);font-size:1.02rem;">دردشة التفاوض والضمان</h3>
             <span id="chatDealSerialBadge" class="status-pill deal-serial-badge">AMAN-1001</span>
           </div>
-          <div id="chatModalSub" class="meta" style="margin:4px 0 0;">التواصل والاتفاق يتم داخل المنصة برقم الصفقة التسلسلي</div>
+          <div id="chatModalSub" class="meta" style="margin:2px 0 0;font-size:.78rem;">محادثة موثقة برقم صفقة تسلسلي (Trade Assurance)</div>
         </div>
         <button onclick="closeModal('chatModal')">إغلاق ✕</button>
       </div>
+
+      <!-- Alibaba Pinned Product Card inside Chat -->
+      <div id="chatPinnedProduct" class="pinned-product-card"></div>
 
       <div id="dealConfirmedDisplay" class="deal-confirmed-banner" style="display:none;"></div>
 
       <div id="chatMessagesContainer" class="chat-box"></div>
 
-      <form id="chatSendForm" style="display:grid;gap:8px;">
+      <!-- Quick Negotiation Chips (Alibaba Style) -->
+      <div class="quick-replies-bar">
+        <button type="button" class="quick-reply-btn" onclick="insertQuickReply('السلام عليكم، كم السعر النهائي للصامل؟')">كم السعر النهائي؟</button>
+        <button type="button" class="quick-reply-btn" onclick="insertQuickReply('هل السلعة متوفرة حالياً وجاهزة للتسليم؟')">هل السلعة متوفرة؟</button>
+        <button type="button" class="quick-reply-btn" onclick="insertQuickReply('موافق على إتمام البيعة عبر حساب الضمان المعتمد.')">موافق عبر الضمان</button>
+        <button type="button" class="quick-reply-btn" onclick="insertQuickReply('ما هي طريقة التوصيل أو الشحن المتاحة؟')">تفاصيل الشحن والنقل</button>
+      </div>
+
+      <form id="chatSendForm" style="display:grid;gap:7px;">
         <div class="media-inputs">
-          <label>اسمك في المحادثة
-            <input type="text" id="chatSenderName" placeholder="مثال: مشتري مهتم" />
+          <label style="font-size:.8rem;">اسمك في المحادثة
+            <input type="text" id="chatSenderName" placeholder="مثال: مشتري مهتم" style="padding:7px 9px;" />
           </label>
-          <label>الدور
-            <select id="chatSenderRole">
+          <label style="font-size:.8rem;">الدور
+            <select id="chatSenderRole" style="padding:7px 9px;">
               <option value="buyer">مشتري</option>
               <option value="seller">بائع / متجر</option>
               <option value="admin">الإدارة / المراجع</option>
             </select>
           </label>
         </div>
-        <label>رسالة التفاوض أو الاستفسار
-          <textarea id="chatMessageInput" rows="2" required placeholder="اكتب عرض السعر، شروط التسليم، أو تفاصيل الاتفاق..."></textarea>
-        </label>
-        <button type="submit" class="btn-chat">إرسال الرسالة</button>
+        <div style="display:flex;gap:6px;">
+          <input type="text" id="chatMessageInput" required placeholder="اكتب رسالتك أو عرض السعر هنا..." />
+          <button type="submit" class="btn-chat" style="white-space:nowrap;">إرسال</button>
+        </div>
       </form>
 
       <div class="deal-box">
-        <strong>تأكيد الاتفاق النهائي لهذه البيعة (برقم الصفقة التسلسلي):</strong>
+        <strong style="font-size:.88rem;">إرسال بطاقة عرض سعر وتأكيد الاتفاق (Trade Assurance):</strong>
         <div class="media-inputs">
-          <label>السعر المتفق عليه
-            <input type="number" id="dealAgreedPrice" min="0" step="any" placeholder="أدخل السعر المتفق عليه" />
+          <label style="font-size:.8rem;">السعر المتفق عليه
+            <input type="number" id="dealAgreedPrice" min="0" step="any" placeholder="أدخل السعر المتفق عليه" style="padding:7px 9px;" />
           </label>
-          <label>حساب الضمان / البنك المختار
-            <select id="dealBankAccountSelect"></select>
+          <label style="font-size:.8rem;">حساب الضمان / البنك
+            <select id="dealBankAccountSelect" style="padding:7px 9px;"></select>
           </label>
         </div>
-        <label>ملخص شروط التسليم والاتفاق
-          <input type="text" id="dealTermsInput" placeholder="مثال: التسليم في المكلا بعد التحقق من الفحص وتحويل الضمان" />
+        <label style="font-size:.8rem;">شروط التسليم والفحص
+          <input type="text" id="dealTermsInput" placeholder="مثال: التسليم في المكلا بعد الفحص وتحويل الضمان" style="padding:7px 9px;" />
         </label>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn-success" onclick="confirmDealAgreement()">تأكيد الاتفاق وتسجيل البيعة برقمها التسلسلي ✓</button>
-          <a id="chatAdminWaLink" class="btn-link btn-wa" href="#" target="_blank" rel="noopener noreferrer">إرسال رقم الصفقة للإدارة واتساب</a>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn-success" style="font-size:.82rem;" onclick="confirmDealAgreement()">إرسال وتأكيد الاتفاق الرسمي ✓</button>
+          <a id="chatAdminWaLink" class="btn-link btn-wa" style="font-size:.82rem;" href="#" target="_blank" rel="noopener noreferrer">إرسال رقم الصفقة للإدارة واتساب</a>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- Fixed Bottom App Navigation Bar -->
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button type="button" id="bnav-hraj" class="bottom-nav-btn active-nav" onclick="showTab('hraj')">
+      <span class="nav-ico">🏷️</span>
+      <span>الحراج</span>
+    </button>
+    <button type="button" id="bnav-stores" class="bottom-nav-btn" onclick="showTab('stores')">
+      <span class="nav-ico">🏪</span>
+      <span>المتاجر</span>
+    </button>
+    <button type="button" class="bottom-nav-btn add-center-btn" onclick="document.getElementById('quickAddModal').classList.add('open')">
+      <span class="nav-ico">➕</span>
+      <span>أضف</span>
+    </button>
+    <button type="button" id="bnav-messages" class="bottom-nav-btn" onclick="showTab('messages')">
+      <span class="nav-ico">💬</span>
+      <span>المحادثات</span>
+      <span id="inboxCountBadge" class="nav-badge" style="display:none;">0</span>
+    </button>
+    <button type="button" id="bnav-account" class="bottom-nav-btn" onclick="showTab('account')">
+      <span class="nav-ico">👤</span>
+      <span id="bnavAccountLabel">حسابي</span>
+    </button>
+  </nav>
 
   <div id="toast" class="toast"></div>
 
@@ -1023,6 +1296,15 @@
     const DEMO_VIDEO_SAMPLE = "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
     const DEMO_IMG_1 = "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=60";
     const DEMO_IMG_2 = "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=60";
+
+    const ENTITY_LABELS = {
+      home_project: "مشاريع بيوت / أسر منتجة",
+      household_store: "متجر منزلي",
+      trading_company: "مؤسسة / شركة تجارية",
+      factory_workshop: "مصنع / ورشة إنتاج",
+      retail_showroom: "معرض تجاري",
+      authorized_distributor: "وكيل / موزع معتمد"
+    };
 
     function getDefaultSettings() {
       return {
@@ -1049,6 +1331,9 @@
     let uploadedAdVideoData = "";
     let uploadedAdVideoDuration = 0;
 
+    let activeHrajCatFilter = "all";
+    let activeHrajCityFilter = "all";
+
     function getInitialDemoListings() {
       return [
         {
@@ -1065,7 +1350,7 @@
           ownerIdSecret: "هوية مالك محفوظة",
           proofAddress: "عقد إيجار موثق — المكلا",
           locationAddress: "المكلا — الشارع الرئيسي",
-          desc: "معرض يعرض الأصناف والمواصفات والصور والفيديو والتفاوض المباشر داخل المنصة.",
+          desc: "معرض موثق يعرض الأصناف والمواصفات والصور والفيديو والتفاوض المباشر داخل المنصة.",
           status: "approved",
           verified: true,
           createdAt: Date.now() - 20000,
@@ -1213,7 +1498,7 @@
       el.textContent = msg;
       el.style.display = "block";
       clearTimeout(el._t);
-      el._t = setTimeout(() => { el.style.display = "none"; }, 3600);
+      el._t = setTimeout(() => { el.style.display = "none"; }, 3400);
     }
 
     function safeLocalStorageSet(key, valueStr) {
@@ -1221,12 +1506,12 @@
         localStorage.setItem(key, valueStr);
         return true;
       } catch (err) {
-        console.warn("LocalStorage write skipped/full for key:", key, err);
+        console.warn("LocalStorage full/skipped for key:", key, err);
         return false;
       }
     }
 
-    function compressImageFile(file, maxDim = 800, quality = 0.65) {
+    function compressImageFile(file, maxDim = 760, quality = 0.62) {
       return new Promise((resolve) => {
         if (!file) return resolve("");
         const reader = new FileReader();
@@ -1234,7 +1519,7 @@
         reader.onload = () => {
           const rawUrl = String(reader.result || "");
           const img = new Image();
-          img.onerror = () => resolve(rawUrl.length < 900000 ? rawUrl : "");
+          img.onerror = () => resolve(rawUrl.length < 850000 ? rawUrl : "");
           img.onload = () => {
             try {
               let { width, height } = img;
@@ -1275,6 +1560,24 @@
       document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
       const target = document.getElementById("tab-" + tabId);
       if (target) target.classList.add("active");
+
+      document.querySelectorAll(".bottom-nav-btn").forEach(b => b.classList.remove("active-nav"));
+      const navMap = {
+        "hraj": "bnav-hraj",
+        "stores": "bnav-stores",
+        "store-showroom": "bnav-stores",
+        "messages": "bnav-messages",
+        "account": "bnav-account"
+      };
+      const activeNavId = navMap[tabId];
+      if (activeNavId) {
+        const navBtn = document.getElementById(activeNavId);
+        if (navBtn) navBtn.classList.add("active-nav");
+      }
+
+      if (tabId === "messages") {
+        renderUserInbox();
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1392,7 +1695,7 @@
       document.getElementById("newExtraPhoneLabel").value = "";
       document.getElementById("newExtraPhoneNumber").value = "";
       renderAdminExtraLists();
-      showToast("تمت إضافة الرقم للقائمة — اضغط «حفظ إعدادات أرقام الإدارة» للاعتماد");
+      showToast("تمت إضافة الرقم — اضغط «حفظ إعدادات أرقام الإدارة» للاعتماد");
     }
 
     function removeExtraAdminPhone(index) {
@@ -1440,7 +1743,7 @@
       platformSettings.primaryWaPhone = document.getElementById("adminPrimaryWaInput").value.trim();
       platformSettings.primaryWaLabel = document.getElementById("adminPrimaryWaLabel").value.trim() || "إدارة منصة أمان";
       await persistPlatformSettings();
-      showToast("تم حفظ أرقام التواصل وواتساب الإدارة وتحديثها في الموقع");
+      showToast("تم حفظ أرقام التواصل وواتساب الإدارة");
     });
 
     document.getElementById("adminBankSettingsForm").addEventListener("submit", async (e) => {
@@ -1449,7 +1752,7 @@
       platformSettings.primaryBankName = document.getElementById("adminPrimaryBankNameInput").value.trim() || "المشقاص";
       platformSettings.primaryBankAccount = document.getElementById("adminPrimaryBankAccountInput").value.trim();
       await persistPlatformSettings();
-      showToast("تم حفظ حساب الضمان والحسابات البنكية وتحديثها في الموقع");
+      showToast("تم حفظ الحسابات البنكية");
     });
 
     function generateNextDealSerial() {
@@ -1492,6 +1795,7 @@
           if (!dealsData.some(d => d.id === docRef.id)) {
             dealsData.unshift(existing);
           }
+          renderUserInbox();
           return existing;
         } catch (err) {
           console.warn("Deal cloud create fallback:", err);
@@ -1501,6 +1805,7 @@
       existing = { id: "deal_" + Date.now(), ...newDeal };
       dealsData.unshift(existing);
       saveLocalFallback();
+      renderUserInbox();
       return existing;
     }
 
@@ -1525,10 +1830,9 @@
         return;
       }
 
-      const maxDim = (storeKey === "hrajIdDoc" || storeKey === "storeRegDoc" || storeKey === "storeIdDoc") ? 900 : 800;
-      const quality = (storeKey === "hrajIdDoc" || storeKey === "storeRegDoc" || storeKey === "storeIdDoc") ? 0.72 : 0.62;
-      const compressedDataUrl = await compressImageFile(file, maxDim, quality);
-      mediaStore[storeKey] = compressedDataUrl;
+      const maxDim = (storeKey === "hrajIdDoc" || storeKey === "storeRegDoc" || storeKey === "storeIdDoc") ? 880 : 760;
+      const quality = (storeKey === "hrajIdDoc" || storeKey === "storeRegDoc" || storeKey === "storeIdDoc") ? 0.7 : 0.6;
+      mediaStore[storeKey] = await compressImageFile(file, maxDim, quality);
 
       if (storeKey === "hrajIdDoc") {
         const el = document.getElementById("hrajIdFileStatus");
@@ -1602,12 +1906,12 @@
           const dur = Math.round(videoEl.duration || 0);
           uploadedAdVideoDuration = dur;
           if (dur > 30) {
-            infoEl.textContent = `مدة الفيديو (${dur} ثانية) تتجاوز الحد المسموح (30 ثانية)؛ اختر مقطعاً أقصر من 30 ثانية.`;
+            infoEl.textContent = `مدة الفيديو (${dur} ثانية) تتجاوز الحد المسموح (30 ثانية).`;
             infoEl.style.color = "#b91c1c";
             uploadedAdVideoData = "";
             showToast("مدة الفيديو تتجاوز 30 ثانية");
           } else {
-            infoEl.textContent = `تم تحميل الفيديو بنجاح — المدة: ${dur || 30} ثانية (ضمن حد 30 ثانية)`;
+            infoEl.textContent = `تم تحميل الفيديو بنجاح — المدة: ${dur || 30} ثانية`;
             infoEl.style.color = "#15803d";
             uploadedAdVideoData = dataUrl;
             showToast("تم تحميل فيديو الإعلان القصير");
@@ -1626,13 +1930,12 @@
     }
 
     function updateAccountUI() {
-      const navBtn = document.getElementById("navAccountBtn");
+      const bnavLabel = document.getElementById("bnavAccountLabel");
       const signedCard = document.getElementById("signedInCard");
       const authForms = document.getElementById("authFormsWrap");
 
       if (currentUser && (currentUser.phone || currentUser.name)) {
-        const label = currentUser.phone || currentUser.name;
-        navBtn.textContent = "حسابي (" + label.slice(0, 14) + ")";
+        if (bnavLabel) bnavLabel.textContent = "حسابي ✓";
         signedCard.style.display = "block";
         authForms.style.display = "none";
         document.getElementById("accountDisplayName").textContent = currentUser.name || "مستخدم منصة أمان";
@@ -1648,7 +1951,7 @@
           document.getElementById("chatSenderName").value = currentUser.name;
         }
       } else {
-        navBtn.textContent = "حسابي / دخول";
+        if (bnavLabel) bnavLabel.textContent = "حسابي";
         signedCard.style.display = "none";
         authForms.style.display = "grid";
       }
@@ -1696,7 +1999,7 @@
       isAdminUnlocked = false;
       sessionStorage.removeItem("aman_admin_session");
       showTab("hraj");
-      showToast("تم قفل لوحة الإدارة وتسجيل الخروج منها");
+      showToast("تم قفل لوحة الإدارة");
     }
 
     function getCommissionRate(category) {
@@ -1716,7 +2019,7 @@
       const cat = document.getElementById("storeCategory").value;
       const rate = getCommissionRate(cat);
       document.getElementById("storeCommissionInfo").textContent =
-        `عمولة المبيعات المعتمدة لهذا المتجر: ${(rate * 100)}% (حساب الضمان الأساسي: ${platformSettings.primaryBankName} ${platformSettings.primaryBankAccount})`;
+        `عمولة المبيعات المعتمدة لهذا المتجر: ${(rate * 100)}% (حساب الضمان: ${platformSettings.primaryBankName} ${platformSettings.primaryBankAccount})`;
     }
 
     function addCatalogRow() {
@@ -1755,7 +2058,7 @@
             <input type="text" class="cat-img2-url" placeholder="https://... رابط الصورة 2" />
             <input type="file" accept="image/*" onchange="readFileAsDataUrl(this, '${rowId}', 'img2Data')" />
           </label>
-          <label>الفيديو (رابط مباشر أو ملف قصير)
+          <label>الفيديو (رابط مباشر mp4)
             <input type="text" class="cat-vid-url" placeholder="https://... رابط الفيديو (mp4)" />
             <input type="file" accept="video/*" onchange="readFileAsDataUrl(this, '${rowId}', 'vidData')" />
           </label>
@@ -1789,7 +2092,7 @@
         return;
       }
 
-      row.dataset[datasetKey] = await compressImageFile(file, 800, 0.62);
+      row.dataset[datasetKey] = await compressImageFile(file, 760, 0.6);
       showToast("تم ضغط الصورة وإرفاقها بالصنف");
     }
 
@@ -1820,6 +2123,85 @@
       return `<span class="status-pill verified-badge">${label}</span>`;
     }
 
+    function setHrajCategoryFilter(cat, btnEl) {
+      activeHrajCatFilter = cat;
+      document.querySelectorAll("#hrajCatChips .filter-chip").forEach(c => c.classList.remove("active-chip"));
+      if (btnEl) btnEl.classList.add("active-chip");
+      renderListings();
+    }
+
+    function setHrajCityFilter(city, btnEl) {
+      activeHrajCityFilter = city;
+      document.querySelectorAll("#hrajCityChips .filter-chip").forEach(c => c.classList.remove("active-city-chip"));
+      if (btnEl) btnEl.classList.add("active-city-chip");
+      renderListings();
+    }
+
+    function insertQuickReply(text) {
+      const input = document.getElementById("chatMessageInput");
+      if (input) {
+        input.value = text;
+        input.focus();
+      }
+    }
+
+    function renderUserInbox() {
+      const inboxBox = document.getElementById("userInboxList");
+      const badge = document.getElementById("inboxCountBadge");
+
+      const threadKeys = new Set([
+        ...dealsData.map(d => d.threadId),
+        ...chatsData.map(c => c.threadId)
+      ]);
+
+      const threads = Array.from(threadKeys).map(tKey => {
+        const deal = dealsData.find(d => d.threadId === tKey);
+        const msgs = chatsData.filter(c => c.threadId === tKey).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        const serial = (deal && deal.serialNumber) || (msgs[0] && msgs[0].dealSerial) || "AMAN-1001";
+        const title = (deal && deal.listingTitle) || (msgs[0] && msgs[0].listingTitle) || "محادثة صفقة";
+        const lastMsg = msgs.length ? msgs[msgs.length - 1] : null;
+        return { threadId: tKey, deal, serial, title, msgCount: msgs.length, lastMsg };
+      });
+
+      if (badge) {
+        if (threads.length > 0) {
+          badge.style.display = "inline-block";
+          badge.textContent = String(threads.length);
+        } else {
+          badge.style.display = "none";
+        }
+      }
+
+      if (!inboxBox) return;
+      if (!threads.length) {
+        inboxBox.innerHTML = '<div class="card"><p class="meta">لا توجد محادثات نشطة بعد. اضغط «دردشة واتفاق» على أي إعلان حراج أو منتج متجر لبدء التفاوض.</p></div>';
+        return;
+      }
+
+      inboxBox.innerHTML = threads.map(t => {
+        const isConfirmed = t.deal && t.deal.status === "confirmed";
+        const statusBadge = isConfirmed
+          ? `<span class="status-pill approved">مؤكد (${Number(t.deal.agreedPrice || 0).toLocaleString()})</span>`
+          : `<span class="status-pill pending">قيد التفاوض</span>`;
+        const previewText = t.lastMsg ? t.lastMsg.text : "ابدأ المحادثة وتثبيت العرض";
+        const listingId = (t.deal && t.deal.listingId) || "";
+        const category = (t.deal && t.deal.category) || "general";
+        return `
+          <div class="inbox-thread" onclick="openChatModal('${escapeAttr(t.threadId)}', '${escapeAttr(listingId)}', '${escapeAttr(t.title)}', '${escapeAttr(category)}')">
+            <div style="flex:1;min-width:0;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+                <span class="status-pill deal-serial-badge">${escapeHtml(t.serial)}</span>
+                <strong>${escapeHtml(t.title)}</strong>
+                ${statusBadge}
+              </div>
+              <div class="meta" style="margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(previewText)}</div>
+            </div>
+            <button type="button" class="btn-chat" style="padding:6px 11px;font-size:.82rem;">فتح الدردشة (${t.msgCount})</button>
+          </div>
+        `;
+      }).join("");
+    }
+
     async function openChatModal(threadId, listingId, contextTitle, category) {
       const listingObj = listingsData.find(x => String(x.id) === String(listingId));
       const resolvedCategory = category || (listingObj && listingObj.category) || "general";
@@ -1834,8 +2216,20 @@
         dealSerial: deal.serialNumber
       };
 
-      document.getElementById("chatModalTitle").textContent = "محادثة الاتفاق: " + activeChatContext.listingTitle;
-      document.getElementById("chatDealSerialBadge").textContent = "رقم البيعة: " + deal.serialNumber;
+      document.getElementById("chatModalTitle").textContent = activeChatContext.listingTitle;
+      document.getElementById("chatDealSerialBadge").textContent = "رقم الصفقة: " + deal.serialNumber;
+
+      // Alibaba Pinned Product Card inside Chat
+      const pinBox = document.getElementById("chatPinnedProduct");
+      const priceVal = listingObj ? Number(listingObj.price || 0).toLocaleString() : "-";
+      const cityVal = listingObj ? listingObj.city : "";
+      pinBox.innerHTML = `
+        <div>
+          <strong>السلعة / العرض:</strong> ${escapeHtml(activeChatContext.listingTitle)}<br/>
+          <span class="meta" style="margin:0;">السعر المعروض: ${priceVal} ${cityVal ? "| المدينة: " + escapeHtml(cityVal) : ""}</span>
+        </div>
+        <span class="status-pill verified-badge">ضمان أمان</span>
+      `;
 
       const waMsg = `السلام عليكم إدارة أمان، أرجو مراجعة الصفقة رقم (${deal.serialNumber}) الخاصة بـ: ${activeChatContext.listingTitle}`;
       document.getElementById("chatAdminWaLink").href = buildWhatsAppUrl(platformSettings.primaryWaPhone, waMsg);
@@ -1870,7 +2264,7 @@
         <strong>تم تأكيد الاتفاق برقم البيعة التسلسلي: ${escapeHtml(deal.serialNumber)}</strong>${reviewTag}<br/>
         <strong>السعر المتفق عليه:</strong> ${Number(deal.agreedPrice || 0).toLocaleString()} |
         <strong>العمولة:</strong> ${Number(deal.commissionFee || 0).toLocaleString()} |
-        <strong>الحساب المعتمد:</strong> ${escapeHtml(deal.bankLabel || "")}<br/>
+        <strong>حساب الضمان:</strong> ${escapeHtml(deal.bankLabel || "")}<br/>
         <strong>شروط الاتفاق:</strong> ${escapeHtml(deal.terms || "حسب الاتفاق في المحادثة")}
       `;
     }
@@ -1926,9 +2320,9 @@
         dealSerial: deal.serialNumber,
         listingId: activeChatContext.listingId,
         listingTitle: activeChatContext.listingTitle,
-        senderName: "نظام أمان للضمان",
+        senderName: "بطاقة ضمان أمان (Trade Assurance)",
         senderRole: "system",
-        text: `تم تأكيد الاتفاق برقم البيعة (${deal.serialNumber}) — السعر: ${agreedPrice.toLocaleString()} | العمولة: ${commissionFee} | حساب التحويل: ${bankLabel} | الشروط: ${terms || "حسب الاتفاق"}`,
+        text: `تم تثبيت الاتفاق الرسمي (${deal.serialNumber}) — السعر: ${agreedPrice.toLocaleString()} | العمولة: ${commissionFee} | حساب التحويل: ${bankLabel} | الشروط: ${terms || "حسب الاتفاق"}`,
         createdAt: Date.now()
       };
 
@@ -1942,9 +2336,9 @@
       chatsData.push({ id: "msg_" + Date.now(), ...sysMsg });
       saveLocalFallback();
       renderChatMessages();
-
+      renderUserInbox();
       renderAdminPanels();
-      showToast(`تم تأكيد عملية الشراء برقم الطلب التسلسلي التلقائي ${deal.serialNumber}`);
+      showToast(`تم تأكيد الصفقة برقم الطلب التسلسلي ${deal.serialNumber}`);
     }
 
     function renderChatMessages() {
@@ -1954,20 +2348,20 @@
         .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
 
       if (!threadMsgs.length) {
-        box.innerHTML = '<p class="meta" style="margin:0;">لا توجد رسائل بعد في هذه المحادثة. ابدأ التفاوض وتأكيد الاتفاق برقم الصفقة التسلسلي.</p>';
+        box.innerHTML = '<p class="meta" style="margin:0;">ابدأ التفاوض الآن أو استخدم الردود السريعة أعلاه لتثبيت السعر وشروط التسليم.</p>';
         return;
       }
 
       box.innerHTML = threadMsgs.map(msg => {
         const roleLabel = msg.senderRole === "seller"
           ? "البائع / المتجر"
-          : (msg.senderRole === "admin" ? "الإدارة" : (msg.senderRole === "system" ? "تأكيد رسمي" : "المشتري"));
+          : (msg.senderRole === "admin" ? "الإدارة" : (msg.senderRole === "system" ? "اتفاق رسمي" : "المشتري"));
         const extraCls = msg.senderRole === "seller"
           ? " seller-msg"
-          : (msg.senderRole === "system" ? " system-msg" : "");
+          : (msg.senderRole === "system" ? " quote-card-msg" : "");
         const timeStr = msg.createdAt ? new Date(msg.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
         return `
-          <div class="chat-msg${extraCls}">
+          <div class="chat-bubble${extraCls}">
             <div class="chat-msg-head">
               <strong>${escapeHtml(msg.senderName || roleLabel)} (${roleLabel})</strong>
               <span>${escapeHtml(timeStr)}</span>
@@ -1985,23 +2379,39 @@
       hrajEl.innerHTML = "";
       storesEl.innerHTML = "";
 
+      const searchQ = (document.getElementById("hrajSearchInput")?.value || "").trim().toLowerCase();
       const approvedListings = listingsData.filter(isListingApproved);
-      const hrajItems = approvedListings.filter(x => x.type === "hraj");
+
+      const hrajItems = approvedListings.filter(x => {
+        if (x.type !== "hraj") return false;
+        if (activeHrajCatFilter !== "all" && (x.category || "general") !== activeHrajCatFilter) return false;
+        if (activeHrajCityFilter !== "all" && !String(x.city || "").includes(activeHrajCityFilter)) return false;
+        if (searchQ) {
+          const hay = `${x.title || ""} ${x.desc || ""} ${x.city || ""}`.toLowerCase();
+          if (!hay.includes(searchQ)) return false;
+        }
+        return true;
+      });
+
       const storeItems = approvedListings.filter(x => x.type === "store");
 
       hrajEl.innerHTML = hrajItems.length
         ? hrajItems.map(itemRowHtml).join("")
-        : '<div class="card"><p class="meta">لا توجد إعلانات معتمدة في الحراج حالياً.</p></div>';
+        : '<div style="padding:16px;"><p class="meta" style="margin:0;">لا توجد إعلانات مطابقة للتصفية الحالية في الحراج.</p></div>';
 
       storesEl.innerHTML = storeItems.length
         ? storeItems.map(storeCardHtml).join("")
         : '<div class="card"><p class="meta">لا توجد متاجر معتمدة حالياً.</p></div>';
+
+      renderUserInbox();
     }
 
     function storeCardHtml(store) {
       const productsCount = Array.isArray(store.catalog) ? store.catalog.length : 0;
       const firstImg = productsCount ? safeMediaSrc(store.catalog[0].img1 || store.catalog[0].img2, "image") : "";
-      const locInfo = store.locationAddress ? ` | الموقع: ${escapeHtml(store.locationAddress)}` : "";
+      const entityLabel = ENTITY_LABELS[store.entityType] || "متجر معتمد";
+      const foundedTag = store.foundedYear ? `<span class="supplier-tag">خبرة: ${escapeHtml(store.foundedYear)}</span>` : "";
+
       return `
         <article class="card">
           <div>
@@ -2010,16 +2420,19 @@
               <h3>${escapeHtml(store.title)}</h3>
               ${verifiedBadgeHtml(store)}
             </div>
-            <div class="meta">المدينة: ${escapeHtml(store.city)}${locInfo}</div>
-            <p>${escapeHtml(store.desc || "")}</p>
+            <div class="alibaba-supplier-strip">
+              <span class="supplier-tag">${escapeHtml(entityLabel)}</span>
+              ${foundedTag}
+              <span class="supplier-tag">📍 ${escapeHtml(store.city)}</span>
+            </div>
+            <p style="font-size:.88rem;margin:6px 0;">${escapeHtml(store.desc || "")}</p>
             <div class="price-box">
-              <strong>عدد الأصناف في المعرض:</strong> ${productsCount} <br/>
-              <strong>الاتفاق والضمان:</strong> محادثة برقم صفقة تسلسلي + ${escapeHtml(platformSettings.primaryBankName)} ${escapeHtml(platformSettings.primaryBankAccount)}
+              <strong>الأصناف في المعرض:</strong> ${productsCount} منتج | <strong>الضمان:</strong> ${escapeHtml(platformSettings.primaryBankName)} ${escapeHtml(platformSettings.primaryBankAccount)}
             </div>
           </div>
-          <div style="display:grid;gap:6px;">
-            <button class="btn-primary" onclick="openStoreShowroom('${escapeAttr(store.id)}')">دخول معرض المتجر (${productsCount})</button>
-            <button class="btn-chat" onclick="openChatModal('listing_${escapeAttr(store.id)}', '${escapeAttr(store.id)}', '${escapeAttr(store.title)}', '${escapeAttr(store.category || "general")}')">محادثة وتأكيد اتفاق مع المتجر</button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <button class="btn-primary" onclick="openStoreShowroom('${escapeAttr(store.id)}')">دخول المعرض (${productsCount})</button>
+            <button class="btn-chat" onclick="openChatModal('listing_${escapeAttr(store.id)}', '${escapeAttr(store.id)}', '${escapeAttr(store.title)}', '${escapeAttr(store.category || "general")}')">💬 دردشة المتجر</button>
           </div>
         </article>
       `;
@@ -2031,17 +2444,16 @@
 
       const rate = getCommissionRate(store.category);
       const vBadge = verifiedBadgeHtml(store);
-      const locText = store.locationAddress ? ` | العنوان: ${escapeHtml(store.locationAddress)}` : "";
-      const regText = store.commercialReg ? ` | السجل التجاري: ${escapeHtml(store.commercialReg)}` : "";
+      const entityLabel = ENTITY_LABELS[store.entityType] || "متجر معتمد";
 
       document.getElementById("storeShowroomBanner").innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <h2 style="margin:0;">${escapeHtml(store.title)}</h2>
+          <h2 style="margin:0;font-size:1.15rem;">${escapeHtml(store.title)}</h2>
           ${vBadge}
         </div>
-        <div class="meta" style="margin-top:6px;">المدينة: ${escapeHtml(store.city)}${locText}${regText} | الضمان (${escapeHtml(platformSettings.primaryBankName)}): ${escapeHtml(platformSettings.primaryBankAccount)} | العمولة: ${rate * 100}%</div>
-        <p style="margin:8px 0 10px;">${escapeHtml(store.desc || "")}</p>
-        <button class="btn-chat" onclick="openChatModal('listing_${escapeAttr(store.id)}', '${escapeAttr(store.id)}', '${escapeAttr(store.title)}', '${escapeAttr(store.category || "general")}')">فتح محادثة برقم صفقة مع المتجر</button>
+        <div class="meta" style="margin-top:6px;">${escapeHtml(entityLabel)} | المدينة: ${escapeHtml(store.city)} | العمولة: ${rate * 100}%</div>
+        <p style="margin:8px 0 10px;font-size:.9rem;">${escapeHtml(store.desc || "")}</p>
+        <button class="btn-primary" onclick="openChatModal('listing_${escapeAttr(store.id)}', '${escapeAttr(store.id)}', '${escapeAttr(store.title)}', '${escapeAttr(store.category || "general")}')">💬 مراسلة المتجر وطلب عرض سعر (Trade Messenger)</button>
       `;
 
       const catalog = Array.isArray(store.catalog) ? store.catalog : [];
@@ -2060,14 +2472,13 @@
                 ${thumb ? `<img src="${escapeAttr(thumb)}" alt="${escapeAttr(prodName)}" class="product-thumb" loading="lazy" />` : ""}
                 <h3>${escapeHtml(prodName)}</h3>
                 <div class="price-box">
-                  <strong>السعر:</strong> ${Number(prod.price || 0).toLocaleString()} <br/>
-                  <strong>الوسائط:</strong> صورتان + ${hasVid ? "فيديو متاح" : "بدون فيديو"}
+                  <strong>السعر:</strong> ${Number(prod.price || 0).toLocaleString()} | <strong>الوسائط:</strong> صور + ${hasVid ? "فيديو" : "بدون فيديو"}
                 </div>
                 <p class="meta">${escapeHtml(prod.specs || "لا توجد مواصفات إضافية")}</p>
               </div>
-              <div style="display:grid;gap:6px;">
-                <button class="btn-success" onclick="openProductModal('${escapeAttr(store.id)}', ${idx})">عرض الصور والفيديو والمواصفات</button>
-                <button class="btn-chat" onclick="openChatModal('prod_${escapeAttr(store.id)}_${idx}', '${escapeAttr(store.id)}', '${escapeAttr(store.title + " — " + prodName)}', '${escapeAttr(store.category || "general")}')">محادثة وتأكيد اتفاق للصنف</button>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <button class="btn-success" onclick="openProductModal('${escapeAttr(store.id)}', ${idx})">التفاصيل</button>
+                <button class="btn-chat" onclick="openChatModal('prod_${escapeAttr(store.id)}_${idx}', '${escapeAttr(store.id)}', '${escapeAttr(store.title + " — " + prodName)}', '${escapeAttr(store.category || "general")}')">💬 تفاوض</button>
               </div>
             </article>
           `;
@@ -2107,10 +2518,10 @@
 
       document.getElementById("modalProdSpecs").textContent = prod.specs || "لا توجد مواصفات مسجلة.";
       document.getElementById("modalProdSeller").textContent =
-        `المدينة: ${store.city} | رقم البائع مخفي لحمايته — الاتفاق يتم داخل محادثة الموقع برقم صفقة تسلسلي`;
+        `📍 ${store.city} | رقم البائع مخفي لحمايته — الاتفاق يتم داخل دردشة المنصة برقم صفقة تسلسلي`;
 
       document.getElementById("modalProdChatAction").innerHTML =
-        `<button class="btn-chat" style="width:100%;" onclick="closeModal('productModal');openChatModal('prod_${escapeAttr(store.id)}_${prodIndex}', '${escapeAttr(store.id)}', '${escapeAttr(store.title + " — " + prodTitle)}', '${escapeAttr(store.category || "general")}')">بدء محادثة وتأكيد الاتفاق داخل الموقع</button>`;
+        `<button class="btn-chat" style="width:100%;" onclick="closeModal('productModal');openChatModal('prod_${escapeAttr(store.id)}_${prodIndex}', '${escapeAttr(store.id)}', '${escapeAttr(store.title + " — " + prodTitle)}', '${escapeAttr(store.category || "general")}')">💬 بدء دردشة التفاوض وتأكيد الاتفاق</button>`;
 
       document.getElementById("productModal").classList.add("open");
     }
@@ -2121,7 +2532,7 @@
       const itemsCount = Array.isArray(item.catalog) ? item.catalog.length : 0;
       const firstThumb = itemsCount ? safeMediaSrc(item.catalog[0].img1 || item.catalog[0].img2, "image") : "";
       const previewBtn = itemsCount
-        ? `<button type="button" class="btn-primary" style="padding:6px 10px;font-size:.82rem;" onclick="openProductModal('${escapeAttr(item.id)}', 0)">معاينة</button>`
+        ? `<button type="button" onclick="openProductModal('${escapeAttr(item.id)}', 0)">معاينة</button>`
         : "";
       return `
         <div class="haraj-row">
@@ -2130,15 +2541,17 @@
               <span>${escapeHtml(item.title)}</span>
               ${verifiedBadgeHtml(item)}
             </h3>
-            <div class="haraj-row-price">${Number(item.price || 0).toLocaleString()} — عمولة (${rate * 100}%): ${fee}</div>
-            <div class="meta" style="margin-bottom:4px;">${escapeHtml(item.desc || "")}</div>
-            <div class="meta" style="margin:0;font-size:.8rem;">المدينة: ${escapeHtml(item.city)} | الضمان: ${escapeHtml(platformSettings.primaryBankName)} ${escapeHtml(platformSettings.primaryBankAccount)}</div>
+            <div class="haraj-row-price">${Number(item.price || 0).toLocaleString()} <span style="font-weight:400;color:var(--muted);font-size:.78rem;">(عمولة ${rate * 100}%: ${fee})</span></div>
+            <div class="haraj-row-meta">
+              <span>📍 ${escapeHtml(item.city)}</span>
+              <span>🛡️ ضمان ${escapeHtml(platformSettings.primaryBankName)}</span>
+            </div>
+            <div class="haraj-row-btns">
+              ${previewBtn}
+              <button type="button" class="btn-chat" onclick="openChatModal('listing_${escapeAttr(item.id)}', '${escapeAttr(item.id)}', '${escapeAttr(item.title)}', '${escapeAttr(item.category || "general")}')">💬 دردشة واتفاق</button>
+            </div>
           </div>
-          ${firstThumb ? `<img src="${escapeAttr(firstThumb)}" alt="${escapeAttr(item.title)}" class="haraj-row-thumb" loading="lazy" />` : ""}
-          <div class="haraj-row-actions">
-            ${previewBtn}
-            <button type="button" class="btn-chat" style="padding:6px 10px;font-size:.82rem;" onclick="openChatModal('listing_${escapeAttr(item.id)}', '${escapeAttr(item.id)}', '${escapeAttr(item.title)}', '${escapeAttr(item.category || "general")}')">محادثة واتفاق</button>
-          </div>
+          ${firstThumb ? `<img src="${escapeAttr(firstThumb)}" alt="${escapeAttr(item.title)}" class="haraj-row-thumb" loading="lazy" onclick="openProductModal('${escapeAttr(item.id)}', 0)" />` : ""}
         </div>
       `;
     }
@@ -2262,11 +2675,10 @@
                 ${statusPill}
                 ${revPill}
                 <div class="meta">عدد الرسائل: ${r.msgCount} | آخر رسالة: ${escapeHtml(r.lastMsg)}</div>
-                ${isConfirmed ? `<div class="meta">الحساب: ${escapeHtml(r.deal.bankLabel || "-")} | العمولة: ${r.deal.commissionFee || 0} | الشروط: ${escapeHtml(r.deal.terms || "-")}</div>` : ""}
               </div>
               <div class="admin-actions">
-                <button class="btn-chat" onclick="openChatModal('${escapeAttr(r.threadId)}', '${escapeAttr((r.deal && r.deal.listingId) || "")}', '${escapeAttr(r.title)}', '${escapeAttr((r.deal && r.deal.category) || "general")}')">مراجعة المحادثة كاملة</button>
-                <button class="btn-success" onclick="markDealReviewedByAdmin('${escapeAttr(r.threadId)}')">اعتماد مراجعة الصفقة ✓</button>
+                <button class="btn-chat" onclick="openChatModal('${escapeAttr(r.threadId)}', '${escapeAttr((r.deal && r.deal.listingId) || "")}', '${escapeAttr(r.title)}', '${escapeAttr((r.deal && r.deal.category) || "general")}')">مراجعة المحادثة</button>
+                <button class="btn-success" onclick="markDealReviewedByAdmin('${escapeAttr(r.threadId)}')">اعتماد المراجعة ✓</button>
               </div>
             </div>
           `;
@@ -2279,19 +2691,19 @@
       } else {
         adsBox.innerHTML = storeAdsData.map(ad => {
           const badgeClass = ad.status === "approved" ? "approved" : (ad.status === "rejected" ? "rejected" : "pending");
-          const badgeText = ad.status === "approved" ? "معتمد (يظهر 30ث)" : (ad.status === "rejected" ? "مرفوض" : "بانتظار الموافقة والدفع");
+          const badgeText = ad.status === "approved" ? "معتمد (يظهر 30ث)" : (ad.status === "rejected" ? "مرفوض" : "بانتظار الموافقة");
           const safeVid = safeMediaSrc(ad.videoSrc || ad.videoUrl, "video");
           return `
             <div class="admin-row">
-              <div style="flex:1;min-width:260px;">
+              <div style="flex:1;min-width:250px;">
                 <strong>${escapeHtml(ad.storeName)}</strong>
                 <span class="status-pill ${badgeClass}">${badgeText}</span>
-                <div class="meta">الحساب: ${escapeHtml(ad.targetBank || "-")} | مرجع الدفع: ${escapeHtml(ad.paymentRef || "-")} | المدة: ${escapeHtml(String(ad.videoDurationSec || 30))}ث</div>
+                <div class="meta">الحساب: ${escapeHtml(ad.targetBank || "-")} | المرجع: ${escapeHtml(ad.paymentRef || "-")}</div>
                 <div>${escapeHtml(ad.text)}</div>
-                ${safeVid ? `<video src="${escapeAttr(safeVid)}" controls style="max-width:280px;max-height:150px;border-radius:8px;margin-top:8px;background:#000;"></video>` : ""}
+                ${safeVid ? `<video src="${escapeAttr(safeVid)}" controls style="max-width:260px;max-height:140px;border-radius:8px;margin-top:6px;background:#000;"></video>` : ""}
               </div>
               <div class="admin-actions">
-                <button class="btn-success" onclick="setAdStatus('${ad.id}', 'approved')">موافقة وتفعيل (30ث)</button>
+                <button class="btn-success" onclick="setAdStatus('${ad.id}', 'approved')">موافقة وتفعيل</button>
                 <button class="btn-danger" onclick="setAdStatus('${ad.id}', 'rejected')">رفض / إيقاف</button>
               </div>
             </div>
@@ -2307,11 +2719,11 @@
           const st = item.status || "approved";
           const badgeClass = st === "approved" ? "approved" : (st === "rejected" ? "rejected" : "pending");
           const badgeText = st === "approved" ? "معتمد ومنشور" : (st === "rejected" ? "مرفوض" : "بانتظار المراجعة");
-          const verifyLabel = item.verified ? "إلغاء التوثيق" : "توثيق (علامة موثق)";
+          const verifyLabel = item.verified ? "إلغاء التوثيق" : "توثيق (موثق ✓)";
           const safeIdImg = safeMediaSrc(item.hrajIdImage || item.storeOwnerIdImage, "image");
           const safeRegImg = safeMediaSrc(item.storeRegDocImage, "image");
           const secretDetails = item.type === "store"
-            ? `السجل التجاري: ${escapeHtml(item.commercialReg || "-")} | هوية المالك (سرّي): ${escapeHtml(item.ownerIdSecret || "-")} | عنوان المتجر: ${escapeHtml(item.locationAddress || "-")} | إثبات المقر: ${escapeHtml(item.proofAddress || "-")}`
+            ? `السجل: ${escapeHtml(item.commercialReg || "-")} | المالك: ${escapeHtml(item.ownerIdSecret || "-")} | العنوان: ${escapeHtml(item.locationAddress || "-")}`
             : `عنوان البائع (سرّي): ${escapeHtml(item.hrajAddress || "-")}`;
 
           return `
@@ -2320,16 +2732,15 @@
                 <strong>${escapeHtml(item.title)}</strong> (${item.type === "store" ? "متجر" : "حراج"})
                 <span class="status-pill ${badgeClass}">${badgeText}</span>
                 ${verifiedBadgeHtml(item)}
-                <div class="meta">المدينة: ${escapeHtml(item.city)} | الرقم (سرّي للإدارة): ${escapeHtml(item.phone || "-")} | الأصناف: ${(item.catalog || []).length}</div>
+                <div class="meta">المدينة: ${escapeHtml(item.city)} | الرقم (سرّي): ${escapeHtml(item.phone || "-")}</div>
                 <div class="meta">${secretDetails}</div>
-                ${safeRegImg ? `<div><span class="meta">صورة السجل التجاري (للإدارة فقط):</span><br/><img src="${escapeAttr(safeRegImg)}" alt="السجل التجاري" class="admin-id-preview" /></div>` : ""}
-                ${safeIdImg ? `<div><span class="meta">صورة الهوية (للإدارة فقط):</span><br/><img src="${escapeAttr(safeIdImg)}" alt="مستند التحقق" class="admin-id-preview" /></div>` : ""}
+                ${safeRegImg ? `<div><img src="${escapeAttr(safeRegImg)}" alt="السجل التجاري" class="admin-id-preview" /></div>` : ""}
+                ${safeIdImg ? `<div><img src="${escapeAttr(safeIdImg)}" alt="الهوية" class="admin-id-preview" /></div>` : ""}
               </div>
               <div class="admin-actions">
-                <button class="btn-success" onclick="setListingStatus('${item.id}', 'approved')">اعتماد ونشر</button>
+                <button class="btn-success" onclick="setListingStatus('${item.id}', 'approved')">اعتماد</button>
                 <button class="btn-verify" onclick="toggleListingVerified('${item.id}', ${item.verified ? "false" : "true"})">${verifyLabel}</button>
-                <button class="btn-chat" onclick="openChatModal('listing_${escapeAttr(item.id)}', '${escapeAttr(item.id)}', '${escapeAttr(item.title)}', '${escapeAttr(item.category || "general")}')">فتح المحادثة</button>
-                <button class="btn-primary" onclick="setListingStatus('${item.id}', 'rejected')">رفض</button>
+                <button class="btn-chat" onclick="openChatModal('listing_${escapeAttr(item.id)}', '${escapeAttr(item.id)}', '${escapeAttr(item.title)}', '${escapeAttr(item.category || "general")}')">المحادثة</button>
                 <button class="btn-danger" onclick="deleteListing('${item.id}')">حذف</button>
               </div>
             </div>
@@ -2383,13 +2794,9 @@
     function loadLocalFallback() {
       try {
         const savedAcc = localStorage.getItem("aman_accounts");
-        if (savedAcc) {
-          phoneAccounts = JSON.parse(savedAcc);
-        }
+        if (savedAcc) phoneAccounts = JSON.parse(savedAcc);
         const savedSettings = localStorage.getItem("aman_settings");
-        if (savedSettings) {
-          platformSettings = { ...getDefaultSettings(), ...JSON.parse(savedSettings) };
-        }
+        if (savedSettings) platformSettings = { ...getDefaultSettings(), ...JSON.parse(savedSettings) };
         const savedL = localStorage.getItem("aman_listings");
         const savedA = localStorage.getItem("aman_store_ads");
         const savedD = localStorage.getItem("aman_deals");
@@ -2438,9 +2845,7 @@
             applyPlatformSettingsToUI();
             renderListings();
           }
-        }, err => {
-          console.warn("Firestore settings fallback:", err);
-        });
+        }, err => console.warn("Firestore settings fallback:", err));
 
         db.collection("listings").orderBy("createdAt", "desc").onSnapshot(snap => {
           const cloudDocs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -2450,9 +2855,7 @@
             renderListings();
             renderAdminPanels();
           }
-        }, err => {
-          console.warn("Firestore listings fallback:", err);
-        });
+        }, err => console.warn("Firestore listings fallback:", err));
 
         db.collection("store_ads").orderBy("createdAt", "desc").onSnapshot(snap => {
           const cloudAds = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -2462,9 +2865,7 @@
             syncActive30Ads();
             renderAdminPanels();
           }
-        }, err => {
-          console.warn("Firestore ads fallback:", err);
-        });
+        }, err => console.warn("Firestore ads fallback:", err));
 
         db.collection("deals").orderBy("createdAt", "desc").onSnapshot(snap => {
           const cloudDeals = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -2474,22 +2875,20 @@
               const activeDeal = dealsData.find(d => d.threadId === activeChatContext.threadId);
               if (activeDeal) renderDealConfirmedBanner(activeDeal);
             }
+            renderUserInbox();
             renderAdminPanels();
           }
-        }, err => {
-          console.warn("Firestore deals fallback:", err);
-        });
+        }, err => console.warn("Firestore deals fallback:", err));
 
         db.collection("messages").orderBy("createdAt", "asc").onSnapshot(snap => {
           const cloudMsgs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
           if (cloudMsgs.length) {
             chatsData = cloudMsgs;
             renderChatMessages();
+            renderUserInbox();
             renderAdminPanels();
           }
-        }, err => {
-          console.warn("Firestore messages fallback:", err);
-        });
+        }, err => console.warn("Firestore messages fallback:", err));
       } catch (e) {
         console.warn("Local mode fallback:", e);
       }
@@ -2527,10 +2926,10 @@
       chatsData.push({ id: "msg_" + Date.now(), ...msgPayload });
       saveLocalFallback();
       renderChatMessages();
+      renderUserInbox();
       renderAdminPanels();
 
       document.getElementById("chatMessageInput").value = "";
-      showToast("تم إرسال الرسالة داخل المحادثة");
     });
 
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
@@ -2624,7 +3023,7 @@
       const waConfirmUrl = buildWhatsAppUrl(phone, waConfirmMsg);
 
       e.target.reset();
-      showToast(`تم إنشاء الحساب وتسجيل الدخول! رمز التأكيد: ${otpCode} (جاري فتح واتساب للتأكيد)`);
+      showToast(`تم إنشاء الحساب وتسجيل الدخول! رمز التأكيد: ${otpCode}`);
       if (waConfirmUrl !== "#") {
         window.open(waConfirmUrl, "_blank", "noopener,noreferrer");
       }
@@ -2637,7 +3036,7 @@
       if (submitBtn && submitBtn.disabled) return;
 
       if (!document.getElementById("acceptHrajRules").checked) {
-        showToast("يرجى الموافقة على قوانين البائع والمشتري والنقل أولاً");
+        showToast("يرجى الموافقة على قوانين المنصة أولاً");
         return;
       }
 
@@ -2716,9 +3115,9 @@
         mediaStore.hrajProdVid = "";
         mediaStore.hrajIdDoc = "";
         document.getElementById("hrajIdFileStatus").textContent = "لم يتم إرفاق صورة الهوية بعد";
-        document.getElementById("hrajMediaStatus").textContent = "أرفق صورة واحدة على الأقل (يتم ضغط الصور تلقائياً لمنع تعليق الجوال)";
+        document.getElementById("hrajMediaStatus").textContent = "أرفق صورة واحدة على الأقل (تُضغط تلقائياً لمنع تعليق الجوال)";
         updateHrajCommissionPreview();
-        showToast("تم نشر إعلان الحراج بنجاح في قسم الحراج!");
+        showToast("تم نشر إعلان الحراج بنجاح!");
         showTab("hraj");
       } finally {
         if (submitBtn) {
@@ -2809,7 +3208,7 @@
         document.getElementById("catalogItemsContainer").innerHTML = "";
         addCatalogRow();
         goStoreStep(1);
-        showToast("تم تسجيل ونشر المتجر بنجاح في قسم المتاجر!");
+        showToast("تم تسجيل ونشر المتجر بنجاح!");
         showTab("stores");
       } finally {
         if (submitBtn) {
@@ -2835,7 +3234,7 @@
       }
 
       if (uploadedAdVideoDuration > 30) {
-        showToast("مدة الفيديو تتجاوز 30 ثانية؛ اختر فيديو مدته 30 ثانية أو أقل");
+        showToast("مدة الفيديو تتجاوز 30 ثانية");
         return;
       }
 
@@ -2873,7 +3272,7 @@
       uploadedAdVideoDuration = 0;
       document.getElementById("adVideoUploadPreviewBox").style.display = "none";
       document.getElementById("adVideoPreviewEl").removeAttribute("src");
-      showToast("تم إرسال فيديو الإعلان للإدارة بانتظار الموافقة وتأكيد الدفع");
+      showToast("تم إرسال فيديو الإعلان للإدارة بانتظار الموافقة");
       showTab("hraj");
     });
 
@@ -2891,7 +3290,7 @@
           console.warn("Status update fallback:", err);
         }
       }
-      showToast(status === "approved" ? "تم اعتماد الإعلان/المتجر ونشره للزوار" : "تم تحديث الحالة");
+      showToast(status === "approved" ? "تم اعتماد العنصر ونشره للزوار" : "تم تحديث الحالة");
     }
 
     async function toggleListingVerified(id, verified) {
@@ -2909,7 +3308,7 @@
           console.warn("Verify update fallback:", err);
         }
       }
-      showToast(vBool ? "تمت إضافة علامة التوثيق بنجاح" : "تمت إزالة علامة التوثيق");
+      showToast(vBool ? "تمت إضافة علامة التوثيق ✓" : "تمت إزالة علامة التوثيق");
     }
 
     async function setAdStatus(id, status) {
@@ -2926,7 +3325,7 @@
           console.warn("Ad status fallback:", err);
         }
       }
-      showToast(status === "approved" ? "تم اعتماد فيديو الإعلان وتفعيله لمدة 30 ثانية" : "تم تحديث حالة الإعلان");
+      showToast(status === "approved" ? "تم تفعيل فيديو الإعلان (30ث)" : "تم إيقاف الإعلان");
     }
 
     async function deleteListing(id) {
