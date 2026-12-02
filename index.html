@@ -283,7 +283,7 @@
       border-radius: 6px;
     }
 
-    /* Alibaba Style Inbox & Chat */
+    /* Alibaba Style Inbox & Two-Sided Chat */
     .inbox-thread {
       background: var(--card);
       border: 1px solid var(--border);
@@ -327,48 +327,73 @@
       font-size: .78rem;
       font-weight: 600;
     }
+    .chat-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: .75rem;
+      color: var(--muted);
+      padding: 0 4px;
+    }
     .chat-box {
       border: 1px solid var(--border);
-      background: #f1f5f9;
+      background: #e5ddd5;
       border-radius: 12px;
       padding: 10px;
-      max-height: 270px;
+      max-height: 290px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin: 8px 0;
+      gap: 9px;
+      margin: 6px 0;
+    }
+    .chat-row {
+      display: flex;
+      width: 100%;
+    }
+    /* RTL: flex-start = Right side (Sender / Me), flex-end = Left side (Receiver / Other Party) */
+    .chat-row.is-me {
+      justify-content: flex-start;
+    }
+    .chat-row.is-other {
+      justify-content: flex-end;
+    }
+    .chat-row.is-system {
+      justify-content: center;
     }
     .chat-bubble {
-      max-width: 86%;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px 12px 2px 12px;
+      max-width: 82%;
+      border-radius: 12px;
       padding: 8px 11px;
       font-size: .88rem;
-      align-self: flex-start;
+      box-shadow: 0 1px 2px rgba(0,0,0,.08);
+      word-break: break-word;
     }
-    .chat-bubble.seller-msg {
-      background: #eff6ff;
-      border-color: #bfdbfe;
-      border-radius: 12px 12px 12px 2px;
-      align-self: flex-end;
+    .chat-row.is-me .chat-bubble {
+      background: #dcf8c6;
+      border: 1px solid #bbf7d0;
+      border-bottom-right-radius: 2px;
+      color: #0f172a;
     }
-    .chat-bubble.quote-card-msg {
+    .chat-row.is-other .chat-bubble {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-bottom-left-radius: 2px;
+      color: #0f172a;
+    }
+    .chat-row.is-system .chat-bubble {
       max-width: 96%;
-      align-self: center;
+      width: 100%;
       background: #ecfdf5;
       border: 1.5px solid #34d399;
       color: #064e3b;
-      border-radius: 12px;
-      width: 100%;
+      text-align: center;
     }
     .chat-msg-head {
       display: flex;
       justify-content: space-between;
       gap: 8px;
-      font-size: .75rem;
-      color: var(--muted);
+      font-size: .74rem;
+      color: #475569;
       margin-bottom: 3px;
     }
 
@@ -685,7 +710,7 @@
       <div id="ad30LinkWrap"></div>
     </section>
 
-    <!-- 1. HARAJ TAB (Haraj Fast Feed + Horizontal Filters) -->
+    <!-- 1. HARAJ TAB -->
     <section id="tab-hraj" class="section active">
       <div class="search-filter-wrap">
         <div class="search-input-box">
@@ -711,10 +736,10 @@
       <div id="hrajList" class="haraj-feed"></div>
     </section>
 
-    <!-- 2. STORES TAB (Alibaba Verified Suppliers & Showrooms) -->
+    <!-- 2. STORES TAB -->
     <section id="tab-stores" class="section">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-        <h2 style="margin:0;font-size:1.15rem;">معارض المتاجر الموثقة (نمط علي بابا)</h2>
+        <h2 style="margin:0;font-size:1.15rem;">معارض المتاجر المعتمدة</h2>
         <div style="display:flex;gap:6px;">
           <button class="btn-primary" style="padding:6px 10px;font-size:.82rem;" onclick="showTab('store-ad-request')">إعلان فيديو 30ث</button>
           <button class="btn-verify" style="padding:6px 10px;font-size:.82rem;" onclick="showTab('add-store')">+ تسجيل متجر</button>
@@ -733,13 +758,13 @@
       <div id="storeShowroomProducts" class="grid"></div>
     </section>
 
-    <!-- 3. MESSAGES & DEALS INBOX (Alibaba Trade Messenger) -->
+    <!-- 3. MESSAGES & DEALS INBOX -->
     <section id="tab-messages" class="section">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
         <h2 style="margin:0;font-size:1.15rem;">المحادثات والصفقات (Trade Messenger)</h2>
         <span class="status-pill deal-serial-badge">نظام الضمان التسلسلي AMAN</span>
       </div>
-      <p class="meta">جميع مفاوضاتك وعروض الأسعار وتأكيد الاتفاقيات مع البائعين والمتاجر محفوظة هنا برقم صفقة تسلسلي.</p>
+      <p class="meta">جميع مفاوضاتك وعروض الأسعار وتأكيد الاتفاقيات محفوظة هنا برقم صفقة تسلسلي.</p>
       <div id="userInboxList"></div>
     </section>
 
@@ -751,7 +776,7 @@
           <div>
             <h3>1. قوانين البائع والمتاجر</h3>
             <ul class="rules-list">
-              <li><strong>المصداقية:</strong> وصف السلعة بدقة وإرفاق صور حقيقية للمنتج.</li>
+              <li><strong>مراجعة الإدارة:</strong> تخضع جميع المعروضات والمتاجر لموافقة الإدارة قبل نشرها للجمهور.</li>
               <li><strong>التحقق السري:</strong> صورة الهوية والسجل التجاري والعنوان تُحفظ للإدارة فقط ولا تظهر للزوار.</li>
               <li><strong>شارة التوثيق:</strong> تُمنح للمتاجر والبائعين بعد مطابقة الوثائق ومقر النشاط.</li>
             </ul>
@@ -835,8 +860,8 @@
 
     <!-- ADD HARAJ AD -->
     <section id="tab-add-hraj" class="section">
-      <h2 style="font-size:1.15rem;">إضافة إعلان حراج سريع</h2>
-      <p class="meta">يتم ضغط الصور تلقائياً لسرعة النشر على الجوال. بيانات الهوية والعنوان سرّية للإدارة فقط.</p>
+      <h2 style="font-size:1.15rem;">إضافة إعلان حراج</h2>
+      <p class="meta">يُرسل الإعلان للإدارة لاعتماده قبل ظهوره للزوار. بيانات الهوية والعنوان سرّية للإدارة فقط.</p>
       <form id="hrajForm" class="form-grid">
         <label>فئة الإعلان (تحدد نسبة العمولة تلقائياً)
           <select id="hrajCategory" onchange="updateHrajCommissionPreview()">
@@ -870,12 +895,13 @@
               <input type="text" id="hrajProdImg2Url" placeholder="https://... رابط الصورة 2" />
               <input type="file" accept="image/*" onchange="readSingleMedia(this, 'hrajProdImg2')" />
             </label>
-            <label>فيديو المنتج (رابط مباشر mp4)
+            <label>فيديو المنتج (ملف فيديو أو رابط مباشر mp4)
               <input type="text" id="hrajProdVidUrl" placeholder="https://... رابط الفيديو (mp4)" />
               <input type="file" accept="video/*" onchange="readSingleMedia(this, 'hrajProdVid')" />
             </label>
           </div>
-          <div id="hrajMediaStatus" class="meta" style="margin:0;">أرفق صورة واحدة على الأقل (تُضغط تلقائياً لمنع تعليق الجوال)</div>
+          <div id="hrajMediaStatus" class="meta" style="margin:0;">أرفق صورة أو فيديو للمنتج</div>
+          <video id="hrajVidPreview" class="ad-30-video" controls playsinline style="display:none;max-height:180px;"></video>
         </div>
 
         <div class="req-box">
@@ -897,13 +923,14 @@
           <span>أقر بالالتزام بقوانين البائع والمشتري والنقل في منصة أمان، وصحة البيانات والهوية المرفقة.</span>
         </label>
 
-        <button type="submit" id="hrajSubmitBtn" class="btn-success">نشر إعلان الحراج الآن</button>
+        <button type="submit" id="hrajSubmitBtn" class="btn-success">إرسال الإعلان للموافقة والنشر</button>
       </form>
     </section>
 
-    <!-- ADD STORE (ALIBABA 4-STEP VERIFICATION) -->
+    <!-- ADD STORE -->
     <section id="tab-add-store" class="section">
-      <h2 style="font-size:1.15rem;">تسجيل متجر معتمد (خطوات توثيق علي بابا)</h2>
+      <h2 style="font-size:1.15rem;">تسجيل متجر معتمد</h2>
+      <p class="meta">تُراجع الإدارة بيانات المتجر والمستندات وتعتمد نشره للجمهور.</p>
       <div class="form-grid">
         <div class="stepper-bar">
           <div id="stPill1" class="step-pill active-step">1. نوع النشاط</div>
@@ -1009,7 +1036,7 @@
 
             <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
               <button type="button" onclick="goStoreStep(3)">→ السابق</button>
-              <button type="submit" id="storeSubmitBtn" class="btn-success">إرسال طلب تسجيل المتجر واعتماده ✓</button>
+              <button type="submit" id="storeSubmitBtn" class="btn-success">إرسال طلب تسجيل المتجر للمراجعة ✓</button>
             </div>
           </div>
         </form>
@@ -1031,7 +1058,7 @@
         </label>
         <div id="adVideoUploadPreviewBox" style="display:none;">
           <div id="adVideoDurationInfo" class="meta"></div>
-          <video id="adVideoPreviewEl" class="ad-30-video" controls muted></video>
+          <video id="adVideoPreviewEl" class="ad-30-video" controls muted playsinline></video>
         </div>
         <label>وصف / نص الإعلان المصاحب للفيديو
           <textarea id="adText" rows="2" required placeholder="اكتب عرض المتجر أو تفاصيل العرض القصير..."></textarea>
@@ -1056,9 +1083,9 @@
     <!-- ADMIN PANEL -->
     <section id="tab-admin" class="section">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-        <h2 style="margin:0;font-size:1.15rem;">لوحة إدارة منصة أمان</h2>
-        <div style="display:flex;gap:6px;">
-          <button type="button" onclick="resetDemoSeedData()">استعادة بيانات المعاينة</button>
+        <h2 style="margin:0;font-size:1.15rem;">لوحة إدارة منصة أمان (صلاحيات كاملة)</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn-danger" onclick="adminClearAllDemoData()">حذف جميع البيانات التجريبية</button>
           <button class="btn-danger" onclick="logoutAdmin()">قفل الإدارة</button>
         </div>
       </div>
@@ -1114,7 +1141,7 @@
       </div>
 
       <div class="card" style="margin-bottom:16px;">
-        <h3>3. مراجعة المحادثات والصفقات برقم البيعة التسلسلي</h3>
+        <h3>3. مراجعة وحذف المحادثات والصفقات برقم البيعة التسلسلي</h3>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
           <input type="text" id="adminDealSearchInput" placeholder="ابحث برقم البيعة التسلسلي (مثال: AMAN-1001)..." oninput="renderAdminPanels()" style="max-width:360px;" />
         </div>
@@ -1127,13 +1154,14 @@
       </div>
 
       <div class="card">
-        <h3>5. مراجعة والتحقق والتوثيق — المتاجر وإعلانات الحراج</h3>
+        <h3>5. مراجعة واعتماد وحذف — المتاجر وإعلانات الحراج</h3>
+        <p class="meta">لا يظهر أي إعلان حراج أو متجر للمستخدمين إلا بعد الضغط على «اعتماد ونشر»، ويمكنك حذف أي عرض نهائياً.</p>
         <div id="adminListingsList"></div>
       </div>
     </section>
   </main>
 
-  <!-- Quick Add Modal (Haraj vs Store) -->
+  <!-- Quick Add Modal -->
   <div id="quickAddModal" class="modal-backdrop" onclick="closeModalByBackdrop(event, 'quickAddModal')">
     <div class="modal-card" style="max-width:440px;" onclick="event.stopPropagation()">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -1143,13 +1171,13 @@
       <div style="display:grid;gap:10px;">
         <button class="btn-success" style="padding:14px;justify-content:flex-start;text-align:right;" onclick="closeModal('quickAddModal');showTab('add-hraj')">
           <div>
-            <div>📢 إضافة إعلان حراج سريع (للأفراد)</div>
-            <small style="font-weight:400;opacity:.9;">نشر سلعة مع ضغط الصور التلقائي ورقم صفقة ضامن</small>
+            <div>📢 إضافة إعلان حراج</div>
+            <small style="font-weight:400;opacity:.9;">يُعتمد من الإدارة ثم يُعرض في قائمة الحراج</small>
           </div>
         </button>
         <button class="btn-verify" style="padding:14px;justify-content:flex-start;text-align:right;" onclick="closeModal('quickAddModal');showTab('add-store')">
           <div>
-            <div>🏪 تسجيل متجر موثق (نمط علي بابا)</div>
+            <div>🏪 تسجيل متجر معتمد</div>
             <small style="font-weight:400;opacity:.9;">معرض متكامل بكتالوج منتجات وشارة توثيق تجاري</small>
           </div>
         </button>
@@ -1181,7 +1209,7 @@
     </div>
   </div>
 
-  <!-- Alibaba-Style Trade Messenger Modal -->
+  <!-- Two-Sided Trade Messenger Modal -->
   <div id="chatModal" class="modal-backdrop" onclick="closeModalByBackdrop(event, 'chatModal')">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
@@ -1195,14 +1223,16 @@
         <button onclick="closeModal('chatModal')">إغلاق ✕</button>
       </div>
 
-      <!-- Alibaba Pinned Product Card inside Chat -->
       <div id="chatPinnedProduct" class="pinned-product-card"></div>
 
       <div id="dealConfirmedDisplay" class="deal-confirmed-banner" style="display:none;"></div>
 
+      <div class="chat-legend">
+        <span>🟢 رسائلك أنت (يمين)</span>
+        <span>⚪ رسائل الطرف الآخر (يسار)</span>
+      </div>
       <div id="chatMessagesContainer" class="chat-box"></div>
 
-      <!-- Quick Negotiation Chips (Alibaba Style) -->
       <div class="quick-replies-bar">
         <button type="button" class="quick-reply-btn" onclick="insertQuickReply('السلام عليكم، كم السعر النهائي للصامل؟')">كم السعر النهائي؟</button>
         <button type="button" class="quick-reply-btn" onclick="insertQuickReply('هل السلعة متوفرة حالياً وجاهزة للتسليم؟')">هل السلعة متوفرة؟</button>
@@ -1213,10 +1243,10 @@
       <form id="chatSendForm" style="display:grid;gap:7px;">
         <div class="media-inputs">
           <label style="font-size:.8rem;">اسمك في المحادثة
-            <input type="text" id="chatSenderName" placeholder="مثال: مشتري مهتم" style="padding:7px 9px;" />
+            <input type="text" id="chatSenderName" placeholder="اكتب اسمك هنا" style="padding:7px 9px;" oninput="renderChatMessages()" />
           </label>
-          <label style="font-size:.8rem;">الدور
-            <select id="chatSenderRole" style="padding:7px 9px;">
+          <label style="font-size:.8rem;">صفتك
+            <select id="chatSenderRole" style="padding:7px 9px;" onchange="renderChatMessages()">
               <option value="buyer">مشتري</option>
               <option value="seller">بائع / متجر</option>
               <option value="admin">الإدارة / المراجع</option>
@@ -1224,7 +1254,7 @@
           </label>
         </div>
         <div style="display:flex;gap:6px;">
-          <input type="text" id="chatMessageInput" required placeholder="اكتب رسالتك أو عرض السعر هنا..." />
+          <input type="text" id="chatMessageInput" required placeholder="اكتب رسالتك هنا..." />
           <button type="submit" class="btn-chat" style="white-space:nowrap;">إرسال</button>
         </div>
       </form>
@@ -1313,11 +1343,22 @@
         extraPhones: [],
         primaryBankName: "المشقاص",
         primaryBankAccount: "254223152",
-        extraBanks: []
+        extraBanks: [],
+        deletedIds: []
       };
     }
 
     let platformSettings = getDefaultSettings();
+
+    function getClientSenderId() {
+      if (currentUser && currentUser.uid) return String(currentUser.uid);
+      let cid = localStorage.getItem("aman_device_sender_id");
+      if (!cid) {
+        cid = "dev_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now();
+        safeLocalStorageSet("aman_device_sender_id", cid);
+      }
+      return cid;
+    }
 
     const mediaStore = {
       hrajProdImg1: "",
@@ -1442,6 +1483,7 @@
           listingTitle: "عرض مركبة بحالة ممتازة",
           senderName: "مشتري مهتم",
           senderRole: "buyer",
+          senderUid: "seed_buyer",
           text: "السلام عليكم، هل السعر قابل للتفاوض مع إتمام الضمان عبر حساب المشقاص؟",
           createdAt: Date.now() - 4000
         },
@@ -1453,6 +1495,7 @@
           listingTitle: "عرض مركبة بحالة ممتازة",
           senderName: "البائع",
           senderRole: "seller",
+          senderUid: "seed_seller",
           text: "وعليكم السلام، أهلاً بك. نكمل كافة تفاصيل الاتفاق والسعر والتسليم هنا داخل المحادثة.",
           createdAt: Date.now() - 2000
         }
@@ -1509,6 +1552,17 @@
         console.warn("LocalStorage full/skipped for key:", key, err);
         return false;
       }
+    }
+
+    function isDeletedId(id) {
+      const delSet = new Set(platformSettings.deletedIds || []);
+      return delSet.has(String(id));
+    }
+
+    async function registerDeletedIds(idsArray) {
+      const merged = new Set([...(platformSettings.deletedIds || []), ...idsArray.map(String)]);
+      platformSettings.deletedIds = Array.from(merged);
+      await persistPlatformSettings();
     }
 
     function compressImageFile(file, maxDim = 760, quality = 0.62) {
@@ -1814,17 +1868,25 @@
       if (!file) return;
 
       if (file.type && file.type.startsWith("video/")) {
-        if (file.size > 900000) {
-          showToast("يفضل وضع رابط مباشر للفيديو لتجنب ثقل الهاتف");
+        if (file.size > 8500000) {
+          showToast("حجم الفيديو يتجاوز 8 ميجابايت؛ يُرجى تقليص مدته أو وضع رابط مباشر");
           inputEl.value = "";
           return;
         }
         const reader = new FileReader();
         reader.onload = () => {
-          mediaStore[storeKey] = String(reader.result || "");
-          document.getElementById("hrajMediaStatus").textContent = `تم إرفاق الفيديو (${file.name})`;
-          document.getElementById("hrajMediaStatus").style.color = "#15803d";
-          showToast("تم إرفاق ملف الفيديو");
+          const vidData = String(reader.result || "");
+          mediaStore[storeKey] = vidData;
+          const statusEl = document.getElementById("hrajMediaStatus");
+          statusEl.textContent = `تم إرفاق الفيديو (${file.name}) بنجاح`;
+          statusEl.style.color = "#15803d";
+
+          const vidPrev = document.getElementById("hrajVidPreview");
+          if (vidPrev && vidData) {
+            vidPrev.src = vidData;
+            vidPrev.style.display = "block";
+          }
+          showToast("تم إرفاق الفيديو ومعاينته بنجاح");
         };
         reader.readAsDataURL(file);
         return;
@@ -1889,8 +1951,10 @@
     function handleAdVideoFileUpload(inputEl) {
       const file = inputEl.files && inputEl.files[0];
       if (!file) return;
-      if (file.size > 900000) {
-        showToast("حجم ملف الفيديو كبير؛ يُنصح باستخدام رابط مباشر لفيديو قصير");
+      if (file.size > 8500000) {
+        showToast("حجم ملف الفيديو يتجاوز 8 ميجابايت؛ يُرجى اختيار فيديو أصغر أو رابط مباشر");
+        inputEl.value = "";
+        return;
       }
       const reader = new FileReader();
       reader.onload = () => {
@@ -2054,11 +2118,11 @@
             <input type="text" class="cat-img1-url" placeholder="https://... رابط الصورة 1" />
             <input type="file" accept="image/*" onchange="readFileAsDataUrl(this, '${rowId}', 'img1Data')" />
           </label>
-          <label>الصورة 2 (رابط أو ملف)
+          <label>الصورة 2 (اختياري)
             <input type="text" class="cat-img2-url" placeholder="https://... رابط الصورة 2" />
             <input type="file" accept="image/*" onchange="readFileAsDataUrl(this, '${rowId}', 'img2Data')" />
           </label>
-          <label>الفيديو (رابط مباشر mp4)
+          <label>الفيديو (ملف فيديو أو رابط مباشر mp4)
             <input type="text" class="cat-vid-url" placeholder="https://... رابط الفيديو (mp4)" />
             <input type="file" accept="video/*" onchange="readFileAsDataUrl(this, '${rowId}', 'vidData')" />
           </label>
@@ -2078,15 +2142,15 @@
       if (!row || !file) return;
 
       if (file.type && file.type.startsWith("video/")) {
-        if (file.size > 900000) {
-          showToast("يفضل وضع رابط مباشر للفيديو لتخفيف الذاكرة");
+        if (file.size > 8500000) {
+          showToast("حجم الفيديو يتجاوز 8 ميجابايت؛ يُفضل تقليص مدته أو وضع رابط مباشر");
           fileInput.value = "";
           return;
         }
         const reader = new FileReader();
         reader.onload = () => {
           row.dataset[datasetKey] = String(reader.result || "");
-          showToast("تم إرفاق الفيديو بالصنف");
+          showToast("تم إرفاق الفيديو بالصنف بنجاح");
         };
         reader.readAsDataURL(file);
         return;
@@ -2113,8 +2177,10 @@
       return items;
     }
 
+    /* Strict Admin Approval Check: ONLY items explicitly marked 'approved' are shown to users */
     function isListingApproved(item) {
-      return !item.status || item.status === "approved";
+      if (!item || isDeletedId(item.id)) return false;
+      return item.status === "approved";
     }
 
     function verifiedBadgeHtml(item) {
@@ -2150,8 +2216,8 @@
       const badge = document.getElementById("inboxCountBadge");
 
       const threadKeys = new Set([
-        ...dealsData.map(d => d.threadId),
-        ...chatsData.map(c => c.threadId)
+        ...dealsData.filter(d => !isDeletedId(d.threadId) && !isDeletedId(d.id)).map(d => d.threadId),
+        ...chatsData.filter(c => !isDeletedId(c.threadId)).map(c => c.threadId)
       ]);
 
       const threads = Array.from(threadKeys).map(tKey => {
@@ -2219,7 +2285,6 @@
       document.getElementById("chatModalTitle").textContent = activeChatContext.listingTitle;
       document.getElementById("chatDealSerialBadge").textContent = "رقم الصفقة: " + deal.serialNumber;
 
-      // Alibaba Pinned Product Card inside Chat
       const pinBox = document.getElementById("chatPinnedProduct");
       const priceVal = listingObj ? Number(listingObj.price || 0).toLocaleString() : "-";
       const cityVal = listingObj ? listingObj.city : "";
@@ -2322,6 +2387,7 @@
         listingTitle: activeChatContext.listingTitle,
         senderName: "بطاقة ضمان أمان (Trade Assurance)",
         senderRole: "system",
+        senderUid: "system",
         text: `تم تثبيت الاتفاق الرسمي (${deal.serialNumber}) — السعر: ${agreedPrice.toLocaleString()} | العمولة: ${commissionFee} | حساب التحويل: ${bankLabel} | الشروط: ${terms || "حسب الاتفاق"}`,
         createdAt: Date.now()
       };
@@ -2341,6 +2407,24 @@
       showToast(`تم تأكيد الصفقة برقم الطلب التسلسلي ${deal.serialNumber}`);
     }
 
+    function isMessageFromCurrentParticipant(msg) {
+      if (msg.senderRole === "system") return "system";
+      const myUid = getClientSenderId();
+      const myName = (document.getElementById("chatSenderName")?.value || (currentUser && currentUser.name) || "").trim();
+      const myRole = document.getElementById("chatSenderRole")?.value || "buyer";
+
+      if (msg.senderUid && myUid && String(msg.senderUid) === String(myUid)) {
+        if (myName && msg.senderName && msg.senderName !== myName && msg.senderRole !== myRole) {
+          return "other";
+        }
+        return "me";
+      }
+      if (myName && msg.senderName && msg.senderName.trim() === myName) {
+        return "me";
+      }
+      return "other";
+    }
+
     function renderChatMessages() {
       const box = document.getElementById("chatMessagesContainer");
       const threadMsgs = chatsData
@@ -2348,7 +2432,7 @@
         .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
 
       if (!threadMsgs.length) {
-        box.innerHTML = '<p class="meta" style="margin:0;">ابدأ التفاوض الآن أو استخدم الردود السريعة أعلاه لتثبيت السعر وشروط التسليم.</p>';
+        box.innerHTML = '<p class="meta" style="margin:0;text-align:center;">ابدأ التفاوض الآن؛ ستظهر رسائلك في اليمين ورسائل الطرف الآخر في اليسار.</p>';
         return;
       }
 
@@ -2356,17 +2440,18 @@
         const roleLabel = msg.senderRole === "seller"
           ? "البائع / المتجر"
           : (msg.senderRole === "admin" ? "الإدارة" : (msg.senderRole === "system" ? "اتفاق رسمي" : "المشتري"));
-        const extraCls = msg.senderRole === "seller"
-          ? " seller-msg"
-          : (msg.senderRole === "system" ? " quote-card-msg" : "");
+        const side = isMessageFromCurrentParticipant(msg);
+        const rowClass = side === "system" ? "is-system" : (side === "me" ? "is-me" : "is-other");
         const timeStr = msg.createdAt ? new Date(msg.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
         return `
-          <div class="chat-bubble${extraCls}">
-            <div class="chat-msg-head">
-              <strong>${escapeHtml(msg.senderName || roleLabel)} (${roleLabel})</strong>
-              <span>${escapeHtml(timeStr)}</span>
+          <div class="chat-row ${rowClass}">
+            <div class="chat-bubble">
+              <div class="chat-msg-head">
+                <strong>${escapeHtml(msg.senderName || roleLabel)} (${roleLabel})</strong>
+                <span>${escapeHtml(timeStr)}</span>
+              </div>
+              <div>${escapeHtml(msg.text)}</div>
             </div>
-            <div>${escapeHtml(msg.text)}</div>
           </div>
         `;
       }).join("");
@@ -2397,7 +2482,7 @@
 
       hrajEl.innerHTML = hrajItems.length
         ? hrajItems.map(itemRowHtml).join("")
-        : '<div style="padding:16px;"><p class="meta" style="margin:0;">لا توجد إعلانات مطابقة للتصفية الحالية في الحراج.</p></div>';
+        : '<div style="padding:16px;"><p class="meta" style="margin:0;">لا توجد إعلانات معتمدة مطابقة للتصفية الحالية في الحراج.</p></div>';
 
       storesEl.innerHTML = storeItems.length
         ? storeItems.map(storeCardHtml).join("")
@@ -2439,8 +2524,11 @@
     }
 
     function openStoreShowroom(storeId) {
-      const store = listingsData.find(x => String(x.id) === String(storeId));
-      if (!store) return;
+      const store = listingsData.find(x => String(x.id) === String(storeId) && isListingApproved(x));
+      if (!store) {
+        showToast("هذا المعرض غير متوفر حالياً");
+        return;
+      }
 
       const rate = getCommissionRate(store.category);
       const vBadge = verifiedBadgeHtml(store);
@@ -2472,12 +2560,12 @@
                 ${thumb ? `<img src="${escapeAttr(thumb)}" alt="${escapeAttr(prodName)}" class="product-thumb" loading="lazy" />` : ""}
                 <h3>${escapeHtml(prodName)}</h3>
                 <div class="price-box">
-                  <strong>السعر:</strong> ${Number(prod.price || 0).toLocaleString()} | <strong>الوسائط:</strong> صور + ${hasVid ? "فيديو" : "بدون فيديو"}
+                  <strong>السعر:</strong> ${Number(prod.price || 0).toLocaleString()} | <strong>الوسائط:</strong> ${hasVid ? "صور + فيديو 🎬" : "صور"}
                 </div>
                 <p class="meta">${escapeHtml(prod.specs || "لا توجد مواصفات إضافية")}</p>
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-                <button class="btn-success" onclick="openProductModal('${escapeAttr(store.id)}', ${idx})">التفاصيل</button>
+                <button class="btn-success" onclick="openProductModal('${escapeAttr(store.id)}', ${idx})">التفاصيل / الفيديو</button>
                 <button class="btn-chat" onclick="openChatModal('prod_${escapeAttr(store.id)}_${idx}', '${escapeAttr(store.id)}', '${escapeAttr(store.title + " — " + prodName)}', '${escapeAttr(store.category || "general")}')">💬 تفاوض</button>
               </div>
             </article>
@@ -2489,9 +2577,12 @@
     }
 
     function openProductModal(storeId, prodIndex) {
-      const store = listingsData.find(x => String(x.id) === String(storeId));
+      const store = listingsData.find(x => String(x.id) === String(storeId) && !isDeletedId(x.id));
       const prod = store && Array.isArray(store.catalog) ? store.catalog[prodIndex] : null;
-      if (!store || !prod) return;
+      if (!store || !prod) {
+        showToast("هذا العرض لم يعد متوفراً");
+        return;
+      }
 
       const rate = getCommissionRate(store.category);
       const priceNum = Number(prod.price || 0);
@@ -2510,7 +2601,7 @@
       const mediaHtml = [];
       if (safeImg1) mediaHtml.push(`<img src="${escapeAttr(safeImg1)}" alt="الصورة 1" />`);
       if (safeImg2) mediaHtml.push(`<img src="${escapeAttr(safeImg2)}" alt="الصورة 2" />`);
-      if (safeVid) mediaHtml.push(`<video src="${escapeAttr(safeVid)}" controls preload="metadata"></video>`);
+      if (safeVid) mediaHtml.push(`<video src="${escapeAttr(safeVid)}" controls playsinline preload="metadata"></video>`);
 
       document.getElementById("modalProdMedia").innerHTML = mediaHtml.length
         ? mediaHtml.join("")
@@ -2531,8 +2622,9 @@
       const fee = ((Number(item.price) || 0) * rate).toFixed(2);
       const itemsCount = Array.isArray(item.catalog) ? item.catalog.length : 0;
       const firstThumb = itemsCount ? safeMediaSrc(item.catalog[0].img1 || item.catalog[0].img2, "image") : "";
+      const hasVid = itemsCount && Boolean(safeMediaSrc(item.catalog[0].video, "video"));
       const previewBtn = itemsCount
-        ? `<button type="button" onclick="openProductModal('${escapeAttr(item.id)}', 0)">معاينة</button>`
+        ? `<button type="button" onclick="openProductModal('${escapeAttr(item.id)}', 0)">${hasVid ? "🎬 معاينة الفيديو والصور" : "معاينة"}</button>`
         : "";
       return `
         <div class="haraj-row">
@@ -2540,6 +2632,7 @@
             <h3 class="haraj-row-title">
               <span>${escapeHtml(item.title)}</span>
               ${verifiedBadgeHtml(item)}
+              ${hasVid ? '<span class="status-pill verified-badge">فيديو 🎬</span>' : ''}
             </h3>
             <div class="haraj-row-price">${Number(item.price || 0).toLocaleString()} <span style="font-weight:400;color:var(--muted);font-size:.78rem;">(عمولة ${rate * 100}%: ${fee})</span></div>
             <div class="haraj-row-meta">
@@ -2557,7 +2650,7 @@
     }
 
     function syncActive30Ads() {
-      activeAds30 = storeAdsData.filter(ad => ad.status === "approved");
+      activeAds30 = storeAdsData.filter(ad => ad && !isDeletedId(ad.id) && ad.status === "approved");
       const box = document.getElementById("ad30Container");
       const vidEl = document.getElementById("ad30VideoPlayer");
       if (!activeAds30.length) {
@@ -2580,11 +2673,12 @@
       document.getElementById("ad30StoreName").textContent = ad.storeName;
       document.getElementById("ad30Text").textContent = ad.text;
 
-      const vidSrc = safeMediaSrc(ad.videoSrc || ad.videoUrl || DEMO_VIDEO_SAMPLE, "video");
+      const vidSrc = safeMediaSrc(ad.videoSrc || ad.videoUrl, "video");
       const vidEl = document.getElementById("ad30VideoPlayer");
       if (vidSrc) {
         vidEl.style.display = "block";
         vidEl.src = vidSrc;
+        vidEl.load();
         vidEl.play().catch(() => {});
       } else {
         vidEl.style.display = "none";
@@ -2633,6 +2727,69 @@
       showToast(`تم توثيق مراجعة المسؤول للصفقة ${deal.serialNumber}`);
     }
 
+    async function deleteChatThreadByAdmin(threadId) {
+      if (!isAdminUnlocked) return;
+      const deal = dealsData.find(d => d.threadId === threadId);
+      const idsToBlock = [threadId];
+      if (deal && deal.id) idsToBlock.push(deal.id);
+
+      dealsData = dealsData.filter(d => d.threadId !== threadId);
+      chatsData = chatsData.filter(c => c.threadId !== threadId);
+      saveLocalFallback();
+      await registerDeletedIds(idsToBlock);
+
+      if (useCloud && db) {
+        try {
+          if (deal && deal.id && !String(deal.id).startsWith("deal_")) {
+            await db.collection("deals").doc(deal.id).delete();
+          }
+          const msgSnap = await db.collection("messages").where("threadId", "==", threadId).get();
+          for (const docItem of msgSnap.docs) {
+            await docItem.ref.delete();
+          }
+        } catch (err) {
+          console.warn("Delete thread cloud fallback:", err);
+        }
+      }
+
+      renderUserInbox();
+      renderAdminPanels();
+      showToast("تم حذف المحادثة والصفقة نهائياً");
+    }
+
+    async function deleteAdByAdmin(adId) {
+      if (!isAdminUnlocked) return;
+      storeAdsData = storeAdsData.filter(a => String(a.id) !== String(adId));
+      saveLocalFallback();
+      await registerDeletedIds([adId]);
+      syncActive30Ads();
+      renderAdminPanels();
+
+      if (useCloud && db) {
+        try {
+          await db.collection("store_ads").doc(adId).delete();
+        } catch (err) {
+          console.warn("Delete ad cloud fallback:", err);
+        }
+      }
+      showToast("تم حذف إعلان الفيديو نهائياً");
+    }
+
+    async function adminClearAllDemoData() {
+      if (!isAdminUnlocked) return;
+      const demoIds = ["demo_store_1", "demo_hraj_1", "demo_ad_1", "deal_seed_1", "listing_demo_hraj_1", "listing_demo_store_1"];
+      listingsData = listingsData.filter(x => !demoIds.includes(String(x.id)));
+      storeAdsData = storeAdsData.filter(a => !demoIds.includes(String(a.id)));
+      dealsData = dealsData.filter(d => !demoIds.includes(String(d.id)) && !demoIds.includes(String(d.threadId)));
+      chatsData = chatsData.filter(c => !demoIds.includes(String(c.threadId)));
+      saveLocalFallback();
+      await registerDeletedIds(demoIds);
+      renderListings();
+      syncActive30Ads();
+      renderAdminPanels();
+      showToast("تم حذف جميع البيانات التجريبية نهائياً");
+    }
+
     function renderAdminPanels() {
       if (!isAdminUnlocked) return;
 
@@ -2640,8 +2797,8 @@
       const chatsBox = document.getElementById("adminChatsSummary");
 
       const threadKeys = new Set([
-        ...dealsData.map(d => d.threadId),
-        ...chatsData.map(c => c.threadId)
+        ...dealsData.filter(d => !isDeletedId(d.threadId) && !isDeletedId(d.id)).map(d => d.threadId),
+        ...chatsData.filter(c => !isDeletedId(c.threadId)).map(c => c.threadId)
       ]);
 
       const rows = Array.from(threadKeys).map(tKey => {
@@ -2679,6 +2836,7 @@
               <div class="admin-actions">
                 <button class="btn-chat" onclick="openChatModal('${escapeAttr(r.threadId)}', '${escapeAttr((r.deal && r.deal.listingId) || "")}', '${escapeAttr(r.title)}', '${escapeAttr((r.deal && r.deal.category) || "general")}')">مراجعة المحادثة</button>
                 <button class="btn-success" onclick="markDealReviewedByAdmin('${escapeAttr(r.threadId)}')">اعتماد المراجعة ✓</button>
+                <button class="btn-danger" onclick="deleteChatThreadByAdmin('${escapeAttr(r.threadId)}')">حذف المحادثة</button>
               </div>
             </div>
           `;
@@ -2686,10 +2844,11 @@
       }
 
       const adsBox = document.getElementById("adminAdsList");
-      if (!storeAdsData.length) {
+      const visibleAds = storeAdsData.filter(a => !isDeletedId(a.id));
+      if (!visibleAds.length) {
         adsBox.innerHTML = '<p class="meta">لا توجد طلبات إعلانات فيديو حالياً.</p>';
       } else {
-        adsBox.innerHTML = storeAdsData.map(ad => {
+        adsBox.innerHTML = visibleAds.map(ad => {
           const badgeClass = ad.status === "approved" ? "approved" : (ad.status === "rejected" ? "rejected" : "pending");
           const badgeText = ad.status === "approved" ? "معتمد (يظهر 30ث)" : (ad.status === "rejected" ? "مرفوض" : "بانتظار الموافقة");
           const safeVid = safeMediaSrc(ad.videoSrc || ad.videoUrl, "video");
@@ -2700,11 +2859,11 @@
                 <span class="status-pill ${badgeClass}">${badgeText}</span>
                 <div class="meta">الحساب: ${escapeHtml(ad.targetBank || "-")} | المرجع: ${escapeHtml(ad.paymentRef || "-")}</div>
                 <div>${escapeHtml(ad.text)}</div>
-                ${safeVid ? `<video src="${escapeAttr(safeVid)}" controls style="max-width:260px;max-height:140px;border-radius:8px;margin-top:6px;background:#000;"></video>` : ""}
+                ${safeVid ? `<video src="${escapeAttr(safeVid)}" controls playsinline style="max-width:260px;max-height:140px;border-radius:8px;margin-top:6px;background:#000;"></video>` : ""}
               </div>
               <div class="admin-actions">
                 <button class="btn-success" onclick="setAdStatus('${ad.id}', 'approved')">موافقة وتفعيل</button>
-                <button class="btn-danger" onclick="setAdStatus('${ad.id}', 'rejected')">رفض / إيقاف</button>
+                <button class="btn-danger" onclick="deleteAdByAdmin('${ad.id}')">حذف نهائي</button>
               </div>
             </div>
           `;
@@ -2712,36 +2871,40 @@
       }
 
       const listBox = document.getElementById("adminListingsList");
-      if (!listingsData.length) {
+      const visibleListings = listingsData.filter(item => !isDeletedId(item.id));
+      if (!visibleListings.length) {
         listBox.innerHTML = '<p class="meta">لا توجد متاجر أو إعلانات حالياً.</p>';
       } else {
-        listBox.innerHTML = listingsData.map(item => {
-          const st = item.status || "approved";
+        listBox.innerHTML = visibleListings.map(item => {
+          const st = item.status || "pending";
           const badgeClass = st === "approved" ? "approved" : (st === "rejected" ? "rejected" : "pending");
-          const badgeText = st === "approved" ? "معتمد ومنشور" : (st === "rejected" ? "مرفوض" : "بانتظار المراجعة");
+          const badgeText = st === "approved" ? "معتمد ومنشور للجمهور" : (st === "rejected" ? "مرفوض / مخفي" : "بانتظار موافقتك قبل العرض");
           const verifyLabel = item.verified ? "إلغاء التوثيق" : "توثيق (موثق ✓)";
           const safeIdImg = safeMediaSrc(item.hrajIdImage || item.storeOwnerIdImage, "image");
           const safeRegImg = safeMediaSrc(item.storeRegDocImage, "image");
+          const prodVid = (Array.isArray(item.catalog) && item.catalog[0]) ? safeMediaSrc(item.catalog[0].video, "video") : "";
           const secretDetails = item.type === "store"
             ? `السجل: ${escapeHtml(item.commercialReg || "-")} | المالك: ${escapeHtml(item.ownerIdSecret || "-")} | العنوان: ${escapeHtml(item.locationAddress || "-")}`
             : `عنوان البائع (سرّي): ${escapeHtml(item.hrajAddress || "-")}`;
 
           return `
             <div class="admin-row">
-              <div>
+              <div style="flex:1;min-width:240px;">
                 <strong>${escapeHtml(item.title)}</strong> (${item.type === "store" ? "متجر" : "حراج"})
                 <span class="status-pill ${badgeClass}">${badgeText}</span>
                 ${verifiedBadgeHtml(item)}
                 <div class="meta">المدينة: ${escapeHtml(item.city)} | الرقم (سرّي): ${escapeHtml(item.phone || "-")}</div>
                 <div class="meta">${secretDetails}</div>
+                ${prodVid ? `<video src="${escapeAttr(prodVid)}" controls playsinline style="max-width:240px;max-height:130px;border-radius:8px;margin-top:6px;background:#000;"></video>` : ""}
                 ${safeRegImg ? `<div><img src="${escapeAttr(safeRegImg)}" alt="السجل التجاري" class="admin-id-preview" /></div>` : ""}
                 ${safeIdImg ? `<div><img src="${escapeAttr(safeIdImg)}" alt="الهوية" class="admin-id-preview" /></div>` : ""}
               </div>
               <div class="admin-actions">
-                <button class="btn-success" onclick="setListingStatus('${item.id}', 'approved')">اعتماد</button>
+                <button class="btn-success" onclick="setListingStatus('${item.id}', 'approved')">اعتماد ونشر ✓</button>
+                <button onclick="setListingStatus('${item.id}', 'rejected')">إيقاف العرض</button>
                 <button class="btn-verify" onclick="toggleListingVerified('${item.id}', ${item.verified ? "false" : "true"})">${verifyLabel}</button>
                 <button class="btn-chat" onclick="openChatModal('listing_${escapeAttr(item.id)}', '${escapeAttr(item.id)}', '${escapeAttr(item.title)}', '${escapeAttr(item.category || "general")}')">المحادثة</button>
-                <button class="btn-danger" onclick="deleteListing('${item.id}')">حذف</button>
+                <button class="btn-danger" onclick="deleteListing('${item.id}')">حذف نهائي</button>
               </div>
             </div>
           `;
@@ -2766,7 +2929,7 @@
       if (!clean) return "";
       if (/^https?:\/\//i.test(clean)) return clean;
       if (kind === "image" && /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(clean)) return clean;
-      if (kind === "video" && /^data:video\/(mp4|webm|ogg|quicktime);base64,/i.test(clean)) return clean;
+      if (kind === "video" && /^data:video\/[a-zA-Z0-9.+-]+;base64,/i.test(clean)) return clean;
       return "";
     }
 
@@ -2779,18 +2942,6 @@
       safeLocalStorageSet("aman_settings", JSON.stringify(platformSettings));
     }
 
-    function resetDemoSeedData() {
-      listingsData = getInitialDemoListings();
-      storeAdsData = getInitialDemoAds();
-      dealsData = getInitialDemoDeals();
-      chatsData = getInitialDemoChats();
-      saveLocalFallback();
-      renderListings();
-      syncActive30Ads();
-      renderAdminPanels();
-      showToast("تم تحميل بيانات المعاينة");
-    }
-
     function loadLocalFallback() {
       try {
         const savedAcc = localStorage.getItem("aman_accounts");
@@ -2801,15 +2952,21 @@
         const savedA = localStorage.getItem("aman_store_ads");
         const savedD = localStorage.getItem("aman_deals");
         const savedC = localStorage.getItem("aman_chats");
-        listingsData = savedL ? JSON.parse(savedL) : getInitialDemoListings();
-        storeAdsData = savedA ? JSON.parse(savedA) : getInitialDemoAds();
-        dealsData = savedD ? JSON.parse(savedD) : getInitialDemoDeals();
-        chatsData = savedC ? JSON.parse(savedC) : getInitialDemoChats();
+
+        const rawL = savedL ? JSON.parse(savedL) : getInitialDemoListings();
+        const rawA = savedA ? JSON.parse(savedA) : getInitialDemoAds();
+        const rawD = savedD ? JSON.parse(savedD) : getInitialDemoDeals();
+        const rawC = savedC ? JSON.parse(savedC) : getInitialDemoChats();
+
+        listingsData = rawL.filter(x => !isDeletedId(x.id));
+        storeAdsData = rawA.filter(a => !isDeletedId(a.id));
+        dealsData = rawD.filter(d => !isDeletedId(d.id) && !isDeletedId(d.threadId));
+        chatsData = rawC.filter(c => !isDeletedId(c.threadId));
       } catch {
         phoneAccounts = [];
-        listingsData = getInitialDemoListings();
-        storeAdsData = getInitialDemoAds();
-        dealsData = getInitialDemoDeals();
+        listingsData = getInitialDemoListings().filter(x => !isDeletedId(x.id));
+        storeAdsData = getInitialDemoAds().filter(a => !isDeletedId(a.id));
+        dealsData = getInitialDemoDeals().filter(d => !isDeletedId(d.id));
         chatsData = getInitialDemoChats();
       }
       applyPlatformSettingsToUI();
@@ -2841,47 +2998,60 @@
 
         db.collection("settings").doc("platform").onSnapshot(doc => {
           if (doc.exists) {
-            platformSettings = { ...getDefaultSettings(), ...doc.data() };
+            const incoming = doc.data();
+            const mergedDeleted = Array.from(new Set([...(platformSettings.deletedIds || []), ...(incoming.deletedIds || [])]));
+            platformSettings = { ...getDefaultSettings(), ...incoming, deletedIds: mergedDeleted };
+            listingsData = listingsData.filter(x => !isDeletedId(x.id));
+            storeAdsData = storeAdsData.filter(a => !isDeletedId(a.id));
+            dealsData = dealsData.filter(d => !isDeletedId(d.id) && !isDeletedId(d.threadId));
+            chatsData = chatsData.filter(c => !isDeletedId(c.threadId));
             applyPlatformSettingsToUI();
             renderListings();
+            syncActive30Ads();
+            renderAdminPanels();
           }
         }, err => console.warn("Firestore settings fallback:", err));
 
         db.collection("listings").orderBy("createdAt", "desc").onSnapshot(snap => {
-          const cloudDocs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          if (cloudDocs.length) {
-            const localOnly = listingsData.filter(loc => !cloudDocs.some(cd => cd.id === loc.id));
-            listingsData = [...cloudDocs, ...localOnly];
-            renderListings();
-            renderAdminPanels();
-          }
+          const cloudDocs = snap.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .filter(item => !isDeletedId(item.id));
+          const localOnly = listingsData.filter(loc => !isDeletedId(loc.id) && !cloudDocs.some(cd => cd.id === loc.id));
+          listingsData = [...cloudDocs, ...localOnly];
+          saveLocalFallback();
+          renderListings();
+          renderAdminPanels();
         }, err => console.warn("Firestore listings fallback:", err));
 
         db.collection("store_ads").orderBy("createdAt", "desc").onSnapshot(snap => {
-          const cloudAds = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          if (cloudAds.length) {
-            const localOnlyAds = storeAdsData.filter(loc => !cloudAds.some(ca => ca.id === loc.id));
-            storeAdsData = [...cloudAds, ...localOnlyAds];
-            syncActive30Ads();
-            renderAdminPanels();
-          }
+          const cloudAds = snap.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .filter(ad => !isDeletedId(ad.id));
+          const localOnlyAds = storeAdsData.filter(loc => !isDeletedId(loc.id) && !cloudAds.some(ca => ca.id === loc.id));
+          storeAdsData = [...cloudAds, ...localOnlyAds];
+          saveLocalFallback();
+          syncActive30Ads();
+          renderAdminPanels();
         }, err => console.warn("Firestore ads fallback:", err));
 
         db.collection("deals").orderBy("createdAt", "desc").onSnapshot(snap => {
-          const cloudDeals = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          if (cloudDeals.length) {
-            dealsData = cloudDeals;
-            if (activeChatContext.threadId) {
-              const activeDeal = dealsData.find(d => d.threadId === activeChatContext.threadId);
-              if (activeDeal) renderDealConfirmedBanner(activeDeal);
-            }
-            renderUserInbox();
-            renderAdminPanels();
+          const cloudDeals = snap.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .filter(d => !isDeletedId(d.id) && !isDeletedId(d.threadId));
+          const localOnlyDeals = dealsData.filter(loc => !isDeletedId(loc.id) && !isDeletedId(loc.threadId) && !cloudDeals.some(cd => cd.threadId === loc.threadId));
+          dealsData = [...cloudDeals, ...localOnlyDeals];
+          if (activeChatContext.threadId) {
+            const activeDeal = dealsData.find(d => d.threadId === activeChatContext.threadId);
+            if (activeDeal) renderDealConfirmedBanner(activeDeal);
           }
+          renderUserInbox();
+          renderAdminPanels();
         }, err => console.warn("Firestore deals fallback:", err));
 
         db.collection("messages").orderBy("createdAt", "asc").onSnapshot(snap => {
-          const cloudMsgs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          const cloudMsgs = snap.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .filter(m => !isDeletedId(m.threadId));
           if (cloudMsgs.length) {
             chatsData = cloudMsgs;
             renderChatMessages();
@@ -2904,6 +3074,7 @@
       const text = document.getElementById("chatMessageInput").value.trim();
       if (!text) return;
 
+      const senderUid = getClientSenderId();
       const msgPayload = {
         threadId: activeChatContext.threadId,
         dealSerial: activeChatContext.dealSerial || "",
@@ -2911,7 +3082,7 @@
         listingTitle: activeChatContext.listingTitle || "",
         senderName: customName || (currentUser && currentUser.name) || defaultRoleLabel,
         senderRole: role,
-        senderUid: currentUser ? currentUser.uid : null,
+        senderUid: senderUid,
         text,
         createdAt: Date.now()
       };
@@ -3063,7 +3234,7 @@
 
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = "جاري النشر...";
+        submitBtn.textContent = "جاري الإرسال...";
       }
 
       try {
@@ -3092,7 +3263,7 @@
           ownerPhone: currentUser ? currentUser.phone : phone,
           acceptedRules: true,
           verified: false,
-          status: "approved",
+          status: "pending",
           createdAt: Date.now()
         };
 
@@ -3114,15 +3285,21 @@
         mediaStore.hrajProdImg2 = "";
         mediaStore.hrajProdVid = "";
         mediaStore.hrajIdDoc = "";
+        const vidPrev = document.getElementById("hrajVidPreview");
+        if (vidPrev) {
+          vidPrev.pause();
+          vidPrev.removeAttribute("src");
+          vidPrev.style.display = "none";
+        }
         document.getElementById("hrajIdFileStatus").textContent = "لم يتم إرفاق صورة الهوية بعد";
-        document.getElementById("hrajMediaStatus").textContent = "أرفق صورة واحدة على الأقل (تُضغط تلقائياً لمنع تعليق الجوال)";
+        document.getElementById("hrajMediaStatus").textContent = "أرفق صورة أو فيديو للمنتج";
         updateHrajCommissionPreview();
-        showToast("تم نشر إعلان الحراج بنجاح!");
+        showToast("تم إرسال إعلانك للإدارة — سيُعرض للجمهور فور اعتماده ✓");
         showTab("hraj");
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = "نشر إعلان الحراج الآن";
+          submitBtn.textContent = "إرسال الإعلان للموافقة والنشر";
         }
       }
     });
@@ -3156,7 +3333,7 @@
 
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = "جاري حفظ المتجر...";
+        submitBtn.textContent = "جاري الإرسال...";
       }
 
       try {
@@ -3183,7 +3360,7 @@
           ownerPhone: currentUser ? currentUser.phone : phone,
           acceptedRules: true,
           verified: false,
-          status: "approved",
+          status: "pending",
           createdAt: Date.now()
         };
 
@@ -3208,12 +3385,12 @@
         document.getElementById("catalogItemsContainer").innerHTML = "";
         addCatalogRow();
         goStoreStep(1);
-        showToast("تم تسجيل ونشر المتجر بنجاح!");
+        showToast("تم إرسال طلب المتجر للإدارة — سيظهر للجمهور فور الموافقة عليه ✓");
         showTab("stores");
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = "إرسال طلب تسجيل المتجر واعتماده ✓";
+          submitBtn.textContent = "إرسال طلب تسجيل المتجر للمراجعة ✓";
         }
       }
     });
@@ -3290,7 +3467,7 @@
           console.warn("Status update fallback:", err);
         }
       }
-      showToast(status === "approved" ? "تم اعتماد العنصر ونشره للزوار" : "تم تحديث الحالة");
+      showToast(status === "approved" ? "تم اعتماد المعروض ونشره للزوار ✓" : "تم إيقاف عرض العنصر");
     }
 
     async function toggleListingVerified(id, verified) {
@@ -3330,9 +3507,14 @@
 
     async function deleteListing(id) {
       if (!isAdminUnlocked) return;
-      listingsData = listingsData.filter(x => x.id !== id);
+      const relatedThread = "listing_" + id;
+      listingsData = listingsData.filter(x => String(x.id) !== String(id));
+      dealsData = dealsData.filter(d => String(d.listingId) !== String(id) && d.threadId !== relatedThread);
+      chatsData = chatsData.filter(c => String(c.listingId) !== String(id) && c.threadId !== relatedThread);
       saveLocalFallback();
+      await registerDeletedIds([id, relatedThread]);
       renderListings();
+      renderUserInbox();
       renderAdminPanels();
 
       if (useCloud && db) {
@@ -3342,7 +3524,7 @@
           console.warn("Delete listing fallback:", err);
         }
       }
-      showToast("تم حذف العنصر");
+      showToast("تم حذف العرض نهائياً ولن يظهر لأي مستخدم");
     }
 
     addCatalogRow();
